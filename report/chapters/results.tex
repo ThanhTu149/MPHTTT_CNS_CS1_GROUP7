@@ -1,0 +1,53 @@
+\section{Kết quả tái hiện bài báo}
+\begin{table}[!htbp]
+\centering
+\caption{Kịch bản từ Mục IV của \cite{bao}.}
+\label{tab:cases}
+\begin{tabular}{clll}
+\toprule
+Fig. gốc & Điều chế & Relay & Độ lợi trung bình \\
+\midrule
+2 & 4/8/16-PAM & 0, 3, 6 & \(1,2,3\) theo nhóm liên kết \\
+3 & 4/16/64-QAM & 0, 2, 4 & \(1,2,3\) theo nhóm liên kết \\
+4 & 4/16/64-PSK & 3, 4, 5 & \(1,2,3\) theo nhóm liên kết \\
+5 & 4/16/64, ba họ & 4 & \(1,2,3\) theo nhóm liên kết \\
+6 & 16, ba họ & 3 & i.i.d. và i.n.d. \\
+7 & 16, ba họ & 4 & Một vector \(U(0,1)\) cho SC/MRC \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Figs. 2--3 của bài báo}
+\figpair{fig2}{4/8/16-PAM với đường trực tiếp và 3 hoặc 6 relay.}{fig:pam}{fig3}{4/16/64-QAM với đường trực tiếp và 2 hoặc 4 relay.}{fig:qam}
+Ở cùng bậc điều chế, đường truyền thẳng có bậc phân tập 1. Các nhánh relay làm đường BER dốc hơn khi SNR tăng. Với 4-PAM, tại 10 dB, công suất chia cho bảy nút khiến \(N=6\) có BER lý thuyết \(9{,}85\times10^{-3}\), cao hơn \(9{,}36\times10^{-3}\) của \(N=3\). Tại 15 dB, quan hệ đảo lại, từ \(4{,}64\times10^{-4}\) ở \(N=3\) xuống \(2{,}38\times10^{-4}\) ở \(N=6\). Vì vậy quy tắc tăng relay có điều kiện theo vùng SNR.
+
+Hai trục QAM hỗ trợ nhiều bit trên mỗi ký hiệu, song khoảng cách chuẩn hóa giữa hai điểm kề giảm khi bậc tăng. Với cùng số relay và tổng \(E_b/N_0\), 64-QAM vì vậy có BER cao hơn 16-QAM trong vùng đang khảo sát. Các marker ở vùng BER nhỏ có độ phân tán theo số lỗi quan sát. Khi marker không xuất hiện, dòng CSV cho biết điểm không được chạy, bỏ qua vì hiếm, hay chạy nhưng quan sát 0 lỗi.
+
+\subsection{Figs. 4--5 của bài báo}
+\figpair{fig4}{QPSK, 16-PSK và 64-PSK với 3, 4 hoặc 5 relay.}{fig:psk}{fig5}{So sánh PAM, QAM vuông và PSK với 4 relay.}{fig:compare}
+Ở PSK, bề rộng một miền quyết định là \(2\pi/M\). Tăng \(M\) làm biên pha gần ký hiệu phát hơn, khiến xác suất vượt miền tăng ở cùng SNR. Mã Gray làm lỗi sang miền kề tương ứng một bit, nhưng BER ở SNR thấp vẫn phải tính cả các miền xa. Ở Fig. 5, QPSK và 4-QAM được biểu diễn bằng một đường vì công thức cả hai trùng nhau. Với cùng bậc trong hình, QAM vuông có BER thấp nhất hoặc cùng mức với PSK ở \(M=4\). So sánh này sử dụng \(E_s=1\), trục SNR theo bit và cấu hình độ lợi giống nhau.
+
+\subsection{Figs. 6--7 của bài báo}
+\figpair{fig6}{So sánh cấu hình i.i.d. và i.n.d. như Fig. 6 của bài báo.}{fig:gains}{fig7}{So sánh SC và MRC với cùng một vector độ lợi trung bình.}{fig:combining}
+Trường hợp i.i.d. của Fig. 6 dùng \(\lambda=5\) ở mọi liên kết. Trường hợp i.n.d. dùng \(\lambda_0=1\), \(\lambda_1=(1{,}5;\,0{,}7;\,0{,}8)\) và \(\lambda_2=(0{,}5;\,1{,}3;\,1{,}2)\). Do cấu hình i.i.d. đồng thời tăng mức gain trên mọi chặng, khoảng cách giữa hai cụm đường phản ánh cả ngân sách kênh và khác biệt phân bố. Ở Fig. 7, vector độ lợi trung bình được sinh một lần với seed 6388392 và lưu trong \texttt{fig7\_lambda.csv}. Hai bộ kết hợp dùng cùng vector. Khi cùng các nhánh hợp lệ, MRC cho SNR đầu ra lớn hơn hoặc bằng SC, vì vậy BER giảm. Bài báo nêu \(U(0,1)\) và không nêu vector đã dùng, nên phép tái hiện này so sánh xu hướng cùng điều kiện thay vì kiểm tra độ trùng từng đường.
+
+\subsection{Sai lệch định lượng của sáu hình}
+\input{metrics}
+MAPE sử dụng những điểm có ít nhất 200 lỗi bit. Chỉ số này là trung bình sai khác tương đối theo điểm. Nó không phủ mọi mức SNR và không biểu thị sai lệch cực đại. Tại các điểm thưa lỗi, một thay đổi nhỏ về số lỗi có thể tạo sai khác phần trăm lớn. Với PAM/QAM, một phần sai khác còn có thể đến từ việc bình quân SER trước khi lập tập giải mã. Thí nghiệm ở phần tiếp theo tách ảnh hưởng đó khỏi sai số lấy mẫu.
+
+\section{Thí nghiệm mở rộng}
+\subsection{Số relay cho BER nhỏ nhất}
+\figresult{ext1}{BER theo số relay với 16-QAM và bản đồ \(N_{\rm opt}\) cho bảy cấu hình điều chế.}{fig:optimal}
+Quét \(N=0,\ldots,8\) tại 5, 10, 15, 20, 25 và 30 dB, giữ cùng tổng SNR cho mỗi điểm. Tại từng cột SNR và từng chòm sao, chọn \(N_{\rm opt}=\arg\min_N \overline P_b(N)\). Một giá trị bằng 8 có thể chỉ là tối ưu biên trong miền đã khảo sát. Thí nghiệm chưa tối ưu tốc độ trên khe, độ trễ hoặc năng lượng mạch. Vì mục tiêu là BER, kết quả dùng để minh họa sự đánh đổi giữa phân tập và chia công suất.
+
+\subsection{Chuyển tiếp theo ký hiệu và theo khung}
+\figresult{ext2}{BER mô phỏng cho \(L=1,10,100\) với 16-QAM và 16-PSK.}{fig:frame}
+Khi \(L>1\), mỗi liên kết có một độ lợi cố định trong khung. Relay chỉ phát nếu toàn bộ khung giải mã đúng. Nếu SER có điều kiện trên SNR là \(p_s(\gamma)\) và các ký hiệu phát được rút độc lập, xác suất khung đúng tại một relay ở SNR cố định là \((1-p_s(\gamma))^L\). Qua fading theo khung, phải tính \(\E[(1-p_s(\gamma))^L]\). Lũy thừa sau khi lấy trung bình SER tương ứng với một mô hình fading khác. Trong PAM/QAM, các relay còn nhận cùng chuỗi ký hiệu, nên điều kiện trên toàn chuỗi là cách lập tập chính xác. Mô phỏng giải quyết trực tiếp bằng quyết định theo các hàng khung. Tại 15 dB, BER mô phỏng 16-QAM tăng từ \(6{,}575\times10^{-4}\) ở \(L=1\) lên \(2{,}480\times10^{-3}\) ở \(L=10\) và \(8{,}750\times10^{-3}\) ở \(L=100\).
+
+\(L\) tăng thường làm ít relay đạt điều kiện phát hơn, nhất là khi chặng đầu còn nhiều lỗi. Đường \(L=1\) được đối chứng bằng công thức điều kiện theo ký hiệu. Đây là mô hình phát hiện lỗi lý tưởng có chia công suất danh định cố định. CRC thực tế còn có overhead, lỗi lọt và quy tắc xử lý gói riêng.
+
+\subsection{Kiểm tra giả thiết trung bình SER bằng Monte Carlo cỡ mẫu cố định}
+\figresult{audit}{Link-average SER và mô hình điều kiện theo ký hiệu ở 4-PAM, 16-QAM và \(N=3\). Thanh sai số dùng \(\pm1{,}96\) SE theo ký hiệu.}{fig:audit}
+Các phép đo này chạy đúng 5 triệu ký hiệu tại mỗi điểm, với seed riêng và cùng bộ độ lợi như Figs. 2--5. Ở mỗi điểm, đường thứ nhất lấy SER trung bình trước khi lập tập giải mã. Đường thứ hai tính \(S_i(x)\), chọn phân bố đầu ra theo \(x\), dùng trọng số Hamming của \(x\), rồi mới bình quân. Cả hai cùng dùng một bộ kernel, vì vậy sai khác lý thuyết phản ánh thứ tự điều kiện hóa. Tiêu chí để xem mức cải thiện là sai lệch so với Monte Carlo và SE của điểm đo, thay vì chỉ quan sát đường cong trên thang log.
+
+\input{audit_summary}

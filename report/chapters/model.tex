@@ -1,0 +1,54 @@
+\section{Mục tiêu và cơ sở lý thuyết}
+Bài báo của Bao và Kong \cite{bao} tính tỷ lệ lỗi bit trung bình (BER) của hệ thống chuyển tiếp giải mã rồi chuyển tiếp (DF) có chọn lọc, với kết hợp chọn nhánh (SC) tại đích. Nhóm tái hiện Figs. 2--7, kiểm tra công thức bằng mô phỏng băng gốc và khảo sát số relay tối ưu, độ dài khung, cùng ảnh hưởng của lấy trung bình xác suất giải mã trước khi lập tập relay. Các đường lý thuyết, điểm mô phỏng và sai khác giữa hai mô hình relay được lưu để có thể chạy lại.
+
+\subsection{Phân tập hợp tác và chuyển tiếp có chọn lọc}
+Khi một liên kết Rayleigh rơi vào fading sâu, đường đi qua relay có thể cung cấp bản sao ít suy hao hơn. Các bản sao đến trong các khe trực giao. Hệ thống đạt phân tập trong không gian nhờ các nút phân tán, với chi phí thêm khe thời gian \cite{laneman}. DF giải điều chế rồi phát lại ký hiệu. Một relay giải mã sai có thể gây truyền lỗi nếu vẫn phát. Mô hình DF chọn lọc chỉ cho relay phát khi cả ký hiệu được xác nhận đúng. Bộ mô phỏng dùng thông tin nhãn gốc để thực hiện phép kiểm tra lý tưởng này.
+
+SC ưu tiên bản sao có SNR tức thời lớn nhất và giải điều chế bản sao đó. MRC bù pha và kết hợp tuyến tính tất cả bản sao hợp lệ, với trọng số tỉ lệ độ lớn kênh khi phương sai nhiễu bằng nhau. SC cần so sánh chất lượng nhánh. MRC cần cộng tín hiệu đã cân pha. Cả hai vẫn cần CSI thu trong mô hình này. Phạm vi đồ án là BER trên bit nguồn và chưa đưa tổn thất tốc độ do \(N+1\) khe vào hàm mục tiêu.
+
+\subsection{Điều chế, mã Gray và xác suất lỗi}
+Gọi \(X\) là ký hiệu phát, \(M\) là số điểm chòm sao, \(k=\log_2M\), \(b_x\) là nhãn nhị phân của điểm \(x\). Với các điểm đồng xác suất,
+\begin{align}
+ P_s(\gamma)&=\frac{1}{M}\sum_x\sum_{y\ne x}\Prb(\widehat X=y\mid X=x,\gamma),\\
+ P_b(\gamma)&=\frac{1}{Mk}\sum_x\sum_y \hd(b_x,b_y)\Prb(\widehat X=y\mid X=x,\gamma).
+\end{align}
+\(P_s\) quyết định relay hoạt động. \(P_b\) đo chất lượng thông tin tại đích. Mã Gray cho khoảng cách Hamming bằng một giữa hai điểm kề trên PAM hoặc trên một trục QAM. Với PSK, Gray phản xạ được xếp quanh vòng và hai đầu dãy cũng kề nhau. Lỗi vượt nhiều miền có thể làm sai nhiều bit, vì vậy chương trình tính tổng Hamming \cite{cho}.
+
+Với PAM, các giá trị chưa chuẩn hóa là \(u_j=2j-M+1\) với \(0\le j<M\). Từ công thức tổng bình phương,
+\[
+ \frac{1}{M}\sum_{j=0}^{M-1}(2j-M+1)^2=\frac{M^2-1}{3}.
+\]
+Nhân mỗi mức với \(\sqrt{3/(M^2-1)}\) cho năng lượng ký hiệu trung bình bằng một. QAM vuông có \(L=\sqrt M\) mức mỗi trục, năng lượng chưa chuẩn hóa \(2(L^2-1)/3\), nên hệ số trên hai trục là \(\sqrt{3/[2(M-1)]}\). PSK dùng \(x_j=e^{2\pi \mathrm i j/M}\), do đó \(|x_j|^2=1\). Kiểm thử xác nhận năng lượng trung bình và giải điều chế không nhiễu.
+
+\section{Mô hình hệ thống}
+\subsection{Khe thời gian, độ lợi và SNR}
+Mạng gồm nguồn \(S\), đích \(D\) và \(N\) relay \(R_i\). Khe đầu là quảng bá nguồn. Relay \(R_i\) có khe riêng để phát lại nếu giải mã thành công. Đích luôn có tín hiệu từ nguồn. Phân bố độ lợi công suất được đặt riêng cho \(S\to D\), \(S\to R_i\) và \(R_i\to D\), ký hiệu lần lượt là \(\lambda_0,\lambda_{1i},\lambda_{2i}\).
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=20mm,>=Stealth,
+ station/.style={draw,rounded corners=2pt,minimum width=30mm,minimum height=9mm}]
+\node[station] (s) {Nguồn \(S\)};
+\node[station,right=of s] (r) {Relay \(R_i\)};
+\node[station,right=of r] (d) {Đích \(D\)};
+\draw[->] (s) -- node[above]{Khe 1} (r);
+\draw[->] (r) -- node[above]{Khe \(i+1\)} (d);
+\draw[->] (s.south) to[bend right=27] node[below]{Khe 1} (d.south);
+\end{tikzpicture}
+\caption{Luồng tín hiệu với \(N\) relay. Nhánh \(R_i\to D\) được dùng khi relay hoạt động.}
+\label{fig:system}
+\end{figure}
+
+Nếu \(h=a+\mathrm ib\) với \(a,b\) độc lập \(\mathcal N(0,\lambda/2)\), phép đổi tọa độ cực cho \(g=|h|^2\) có mật độ \(f_g(u)=\lambda^{-1}e^{-u/\lambda}\) với \(u\ge0\). Mô phỏng sinh \(g=-\lambda\log U\) cho \(U\) đều trên \((0,1)\), vì \(\Prb(-\lambda\log U\le u)=1-e^{-u/\lambda}\). Các liên kết độc lập và fading cố định trong một đơn vị truyền đang xét. Đơn vị là một ký hiệu trong Figs. 2--7, hoặc một khung trong thí nghiệm mở rộng.
+
+Tổng SNR phát trên mỗi bit là \(\rho_{\rm DT}\). Mỗi nút có \(\rho=\rho_{\rm DT}/(N+1)\). Nếu relay im lặng, phần công suất danh định của nó không được phân bổ lại. Với \(E_s=1\) và \(E_b=1/k\), mật độ công suất nhiễu là \(N_0=(k\rho)^{-1}\). SNR tức thời của một nhánh là \(\gamma=\rho g\), có trung bình \(\mu=\rho\lambda\). Tăng \(N\) bổ sung các nhánh tiềm năng và đồng thời giảm SNR trên mỗi nhánh.
+
+\subsection{Hai bộ kết hợp tại đích}
+Mô hình băng gốc \(Y=hX+W\), với \(W\sim\mathcal{CN}(0,N_0)\), được nhân với \(h^*/|h|\) khi \(h\ne0\). Nhiễu đối xứng tròn nên sau phép quay có cùng phân bố. Do đó có thể sinh trực tiếp \(Z=\sqrt g\,X+W'\). Với PAM, thành phần ảo không ảnh hưởng quyết định và được bỏ qua. Mỗi thành phần thực có phương sai \(N_0/2\).
+
+Đặt \(\mathcal D=\{0\}\cup\mathcal C\) là tập nhánh hợp lệ có nhánh trực tiếp \(0\). SC chọn \(j^\star=\arg\max_{j\in\mathcal D}\gamma_j\) và dùng \(Z_{j^\star}/\sqrt{g_{j^\star}}\). Với MRC,
+\[
+ \widehat Z=\frac{\sum_{j\in\mathcal D}\sqrt{g_j}\,Z_j}{\sum_{j\in\mathcal D} g_j}
+ =X+\frac{\sum_{j\in\mathcal D}\sqrt{g_j}\,W'_j}{\sum_{j\in\mathcal D}g_j}.
+\]
+Tử số của nhiễu có phương sai theo mỗi chiều \((N_0/2)\sum g_j\), nên nhiễu ở ngõ ra có phương sai \(N_0/(2\sum g_j)\). Kết quả là \(\gamma_{\rm SC}=\max_{j\in\mathcal D}\gamma_j\) và \(\gamma_{\rm MRC}=\sum_{j\in\mathcal D}\gamma_j\). Với cùng tập relay, \(\gamma_{\rm MRC}\ge\gamma_{\rm SC}\) cho từng mẫu.

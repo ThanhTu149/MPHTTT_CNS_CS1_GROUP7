@@ -2,7 +2,7 @@ function run_all(profile, selectedFigures)
 % Reproduce the BER figures and extensions from the repository root.
 arguments
     profile (1,1) string {mustBeMember(profile,["standard","quick","full","plot"])} = "standard"
-    selectedFigures (1,:) double {mustBeMember(selectedFigures,2:9)} = 2:9
+    selectedFigures (1,:) double {mustBeMember(selectedFigures,2:10)} = 2:10
 end
 root = fileparts(mfilename('fullpath'));
 addpath(fullfile(root,'matlab'));
@@ -30,6 +30,7 @@ for number = selectedFigures
     prefix = "fig" + number;
     if number == 8, prefix = "ext1"; end
     if number == 9, prefix = "ext2"; end
+    if number == 10, prefix = "audit"; end
     dataFile = fullfile(dataDir,prefix+".csv");
     if profile == "plot"
         observations = readtable(dataFile,TextType="string");
@@ -43,8 +44,11 @@ for number = selectedFigures
     elseif number == 8
         observations = optimal_relays();
         writetable(observations,dataFile);
-    else
+    elseif number == 9
         observations = frame_comparison(maxSymbols,profile);
+        writetable(observations,dataFile);
+    else
+        observations = model_audit(maxSymbols);
         writetable(observations,dataFile);
     end
     export_results_figure(number,observations,fullfile(figureDir,prefix));
@@ -64,6 +68,7 @@ for i = 1:numel(cases)
     data = series_table(theorySnr,setup.label,setup.family,setup.order,n, ...
         setup.combiner,setup.style,ones(numel(theorySnr),1),theory,seed,status,profile);
     for k = find(ismember(theorySnr,mcSnr))
+        % Avoid runs with too few expected errors to support a BER marker.
         if theory(k)*maxSymbols*modem.bits < 10
             data.mcStatus(k) = "skipped_rare";
             continue
@@ -103,7 +108,7 @@ chunks = cell(1,6);
 next = 0;
 for family = ["QAM","PSK"]
     modem = constellation(family,16);
-    symbolTheory = rayleigh_df_ber(modem,snrValues,lambda,"SC").';
+    symbolTheory = rayleigh_df_ber(modem,snrValues,lambda,"SC","cdf","symbol").';
     for frame = [1 10 100]
         next = next+1;
         label = "16-"+family+", L="+frame;
@@ -129,14 +134,15 @@ function data = series_table(snr,label,family,order,n,combiner,style,frame,theor
 count = numel(snr);
 data = table(snr.',repmat(string(label),count,1),repmat(string(family),count,1), ...
     repmat(order,count,1),repmat(n,count,1),repmat(string(combiner),count,1), ...
-    repmat(string(style),count,1),frame,theory,NaN(count,1),zeros(count,1), ...
+    repmat(string(style),count,1),frame,theory,NaN(count,1),NaN(count,1),zeros(count,1), ...
     zeros(count,1),zeros(count,1),seed,status,repmat(profile,count,1), ...
     VariableNames=["snrDb","series","family","order","nRelays","combiner","style", ...
-    "frameLength","berTheory","berMc","bitErrors","bits","frames","seed","mcStatus","profile"]);
+    "frameLength","berTheory","berMc","berMcSe","bitErrors","bits","frames","seed","mcStatus","profile"]);
 end
 
 function row = fill_sample(row,sample)
 row.berMc = sample.ber;
+row.berMcSe = sample.standardError;
 row.bitErrors = sample.errors;
 row.bits = sample.bits;
 row.frames = sample.frames;

@@ -1,0 +1,12 @@
+\section{Kiểm tra độ nhạy và độ ổn định số}
+\subsection{Giữ cùng mức gain trung bình trong Fig. 6}
+\figresult{gain_matched}{Hai bộ gain có trung bình bằng 1 với \(N=3\). Đồ thị phải chuẩn hóa BER i.n.d. theo BER i.i.d.}{fig:matched}
+Bộ i.n.d. của Fig. 6 có trung bình từng nhóm bằng 1, còn bộ i.i.d. của bài báo dùng 5. Để phân biệt hai ảnh hưởng, so lại bộ i.n.d. với một bộ i.i.d. dùng \(\lambda=1\). Mọi tham số ngoài vector gain được giữ cố định. Nhân tất cả gain với 5 tương đương cộng \(10\log_{10}5=6{,}99\) dB vào SNR tổng, vì tích \(\rho\lambda\) đồng thời tăng năm lần trên mọi chặng. Mã kiểm tra tự động đẳng thức dịch SNR cho cả ba họ điều chế.
+
+Tại 15 dB, BER 16-QAM là \(5{,}259\times10^{-3}\) ở cấu hình i.i.d. gain 1 và \(6{,}156\times10^{-3}\) ở cấu hình i.n.d. Tỷ số là 1,171. Tại 25 dB, tỷ số lên 1,359. Khác biệt còn lại phản ánh cách phân bố và ghép gain theo từng chặng trong đúng vector đang xét. Điều đó giới hạn cách diễn giải khoảng cách giữa các đường i.i.d. và i.n.d. của hình gốc.
+
+\subsection{Độ dốc và triệt tiêu số học}
+\figresult{sc_tail}{Độ dốc BER và sai khác của cách tính đóng so với tích CDF cho 4-PAM.}{fig:tail}
+Ước lượng bậc phân tập cục bộ trên lưới cách 1 dB bằng \(-10\Delta\log_{10}P_b/\Delta\mathrm{SNR}_{\rm dB}\). Khi SNR tăng, các độ dốc với \(N=0,3,6\) tiến dần đến \(1,4,7\). So sánh hai phương án tính BER cho thấy khai triển đan dấu trở nên nhạy hơn khi số nhánh tăng và BER giảm. Hình ghi độ lớn sai khác tương đối từ hai phương án trên cùng lưới. Chương trình giữ đường tích CDF cho kết quả chính và dùng phương án đóng làm đối chứng ở SNR vừa.
+
+\input{tables/tail_text}

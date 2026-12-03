@@ -1,0 +1,55 @@
+% IEEEtran measures Times NFSS shapes before fontspec sets the main font.
+% Supply safe Unicode shapes for the class measurements. Fontspec below selects the body face.
+\DeclareFontFamily{TU}{ptm}{}
+\DeclareFontShape{TU}{ptm}{m}{n}{<->ssub * lmr/m/n}{}
+\DeclareFontShape{TU}{ptm}{bx}{n}{<->ssub * lmr/bx/n}{}
+\DeclareFontShape{TU}{ptm}{m}{it}{<->ssub * lmr/m/it}{}
+\DeclareFontShape{TU}{ptm}{bx}{it}{<->ssub * lmr/bx/it}{}
+\documentclass[journal,a4paper,11pt]{IEEEtran}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[unicode,hidelinks]{hyperref}
+\graphicspath{{../../results/figures/}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\operatorname{Pr}}
+\newcommand{\hd}{d_{\rm H}}
+\newcommand{\Lap}{\mathcal L}
+\newcommand{\pairplots}[5]{%
+\begin{figure*}[!t]\centering
+\includegraphics[width=.49\textwidth]{#1.pdf}\hfill
+\includegraphics[width=.49\textwidth]{#2.pdf}
+\caption{\textbf{Trái:} #3 \textbf{Phải:} #4}\label{#5}
+\end{figure*}}
+\newcommand{\singleplot}[3]{%
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{#1.pdf}
+\caption{#2}\label{#3}
+\end{figure}}
+\renewcommand{\abstractname}{Tóm tắt}
+\renewcommand{\IEEEkeywordsname}{Từ khóa}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\begin{document}
+\title{Tỷ lệ lỗi bit của hệ thống chuyển tiếp\\ Decode-and-Forward trên kênh Rayleigh}
+\author{Nhóm~7%
+\thanks{Học phần Mô phỏng hệ thống truyền thông, Trường Đại học Giao thông vận tải TP. Hồ Chí Minh.}}
+\maketitle
+
+\begin{abstract}
+Bài viết tái hiện kết quả BER của mạng chuyển tiếp giải mã rồi chuyển tiếp có chọn lọc theo Bao và Kong. Mỗi nút danh định phát cùng một phần ngân sách SNR. Đích dùng kết hợp chọn nhánh hoặc kết hợp tỷ số cực đại. Phân bố SNR đầu ra được suy ra từ tập giải mã của relay và kết hợp với trọng số Hamming cho PAM, QAM vuông và PSK mã Gray. Nhóm đối chiếu cách tính đóng với tích phân ổn định theo hàm phân bố và với mô phỏng Monte Carlo băng gốc trên MATLAB R2026b. Sáu kịch bản của bài báo được chạy lại. Các phép thử bổ sung khảo sát số relay tối ưu theo BER, chuyển tiếp theo khung và ảnh hưởng của việc lấy trung bình SER trước khi hình thành tập relay. Phép đo cỡ mẫu cố định dùng sai số chuẩn theo ký hiệu, qua đó kiểm tra trực tiếp mô hình điều kiện theo ký hiệu phát chung.
+\end{abstract}
+
+\begin{IEEEkeywords}
+BER, Decode-and-Forward, kênh Rayleigh, Monte Carlo, kết hợp chọn nhánh, điều chế Gray.
+\end{IEEEkeywords}
+
+\input{system}
+\input{analysis}
+\input{evaluation}
+\input{discussion}
+\input{../references}
+\end{document}

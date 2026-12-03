@@ -6,6 +6,8 @@ cleanup = onCleanup(@() close(fig));
 colors = lines(9);
 if number == 8
     optimal_plot(fig,data,colors);
+elseif number == 10
+    audit_plot(fig,data,colors);
 else
     ax = axes(fig);
     hold(ax,"on");
@@ -109,5 +111,28 @@ for i = 1:numel(names)
         if optimum(i,j) >= 5, ink = [1 1 1]; end
         text(ax,snrLevels(j),i,num2str(optimum(i,j)),HorizontalAlignment="center",Color=ink);
     end
+end
+end
+
+function audit_plot(fig,data,colors)
+% Plot the change caused by conditioning before averaging; MC bars use a
+% fixed sample count, so an ordinary independent-frame SE is interpretable.
+layout = tiledlayout(fig,1,2,TileSpacing="compact",Padding="compact");
+for i = 1:2
+    ax = nexttile(layout);
+    families = ["PAM","QAM"];
+    rows = data(data.family == families(i),:);
+    hold(ax,"on");
+    plot(ax,rows.snrDb,rows.berPaper,"--",Color=colors(1,:),LineWidth=1.4,DisplayName="Link-average SER");
+    plot(ax,rows.snrDb,rows.berSymbol,"-",Color=colors(2,:),LineWidth=1.4,DisplayName="Symbol-conditioned");
+    errorbar(ax,rows.snrDb,rows.berMc,1.96*rows.berMcSe,"ko", ...
+        LineStyle="none",MarkerSize=4,DisplayName="MC +/- 1.96 SE");
+    ax.YScale = "log";
+    grid(ax,"on");
+    box(ax,"on");
+    title(ax,sprintf('%d-%s, N = 3',rows.order(1),families(i)));
+    xlabel(ax,"Total transmit E_b/N_0 (dB)");
+    ylabel(ax,"Average bit error rate");
+    legend(ax,Location="southwest",FontSize=8);
 end
 end

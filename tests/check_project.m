@@ -31,6 +31,11 @@ for family = ["PAM","QAM","PSK"]
     scExpansion = rayleigh_df_ber(modem,[0 10 20],equalMeans,"SC","expansion");
     assert(max(abs(sc-scExpansion)./sc) < 2e-8);
     assert(all(rayleigh_df_ber(modem,[0 10 20],equalMeans,"MRC") < sc));
+    scSymbol = rayleigh_df_ber(modem,[0 10 20],equalMeans,"SC","cdf","symbol");
+    scClosed = rayleigh_df_ber(modem,[0 10 20],equalMeans,"SC","expansion","symbol");
+    assert(max(abs(scSymbol-scClosed)./scSymbol) < 2e-8);
+    assert(max(abs(rayleigh_df_ber(modem,snr,1,"SC","cdf","symbol") ...
+        -rayleigh_df_ber(modem,snr,1,"SC"))) < 1e-14);
     for combiner = ["SC","MRC"]
         theory = rayleigh_df_ber(modem,12,lambda,combiner);
         mc = rayleigh_df_mc(modem,12,lambda,combiner,seed=19,maxSymbols=500000,minErrors=10000);
@@ -39,6 +44,19 @@ for family = ["PAM","QAM","PSK"]
             family,combiner,theory,mc.ber,mc.errors);
     end
 end
+% Independent two-class 4-PAM calculation with outer and inner symbols
+% (one versus two adjacent thresholds on each source-to-relay link).
+paperPam = rayleigh_df_ber(pam,15,lambda,"SC");
+symbolPam = rayleigh_df_ber(pam,15,lambda,"SC","cdf","symbol");
+assert(abs(paperPam-0.00046386730859581) < 1e-12);
+assert(abs(symbolPam-0.000494019288782495) < 1e-12);
+assert(abs(rayleigh_df_ber(qam,10,lambda,"SC","cdf","symbol") ...
+    -rayleigh_df_ber(qam,10,lambda,"SC")) < 1e-14);
+rngCheck = rayleigh_df_mc(pam,15,lambda,"SC",seed=1007,maxSymbols=1000000,minErrors=2000001);
+assert(abs(rngCheck.ber-symbolPam) < 4*rngCheck.standardError);
+fprintf('4-PAM audit, 15 dB: paper %.8g, symbol %.8g, MC %.8g +/- %.3g SE\n', ...
+    paperPam,symbolPam,rngCheck.ber,rngCheck.standardError);
+
 tail = rayleigh_df_ber(pam,25:5:40,[1 2*ones(1,6) 3*ones(1,6)],"SC");
 assert(all(tail > 0) && all(diff(tail) < 0) && tail(end) < 1e-12);
 a = rayleigh_df_mc(qam,10,lambda,"SC",frame=1,seed=21,maxSymbols=50000,minErrors=500000);

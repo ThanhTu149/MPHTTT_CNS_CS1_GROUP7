@@ -1,0 +1,45 @@
+\section{Thiết kế và kiểm thử mô phỏng}
+\subsection{Thuật toán Monte Carlo băng gốc}
+Mỗi điểm mô phỏng có một seed được lưu riêng. Chương trình sinh chỉ số ký hiệu nguồn đều, sau đó ánh xạ sang chòm sao có \(E_s=1\). Mỗi hàng dữ liệu là một khung, mỗi cột là một ký hiệu. Sinh \(1+2N\) độ lợi độc lập cho mỗi hàng. Truyền thẳng và các chặng nguồn--relay dùng lại đúng cùng ma trận ký hiệu nguồn và dùng nhiễu độc lập.
+
+\begin{enumerate}
+\item Chuyển SNR tổng từ dB sang thang tuyến tính. Chia cho \(N+1\) và dùng độ lệch chuẩn nhiễu trên mỗi chiều \((2k\rho)^{-1/2}\).
+\item Với mỗi relay, cân bằng kênh, quyết định điểm gần nhất và tạo cờ đúng hay sai. Khi chạy theo khung, tất cả ký hiệu của hàng phải đúng để cờ bật.
+\item Từ nhánh trực tiếp, SC cập nhật nhánh tốt nhất nếu relay hoạt động và có SNR lớn hơn. MRC thêm riêng trọng số tín hiệu và tổng độ lợi của nhánh hợp lệ.
+\item Sau cân bằng và quyết định ở đích, tra ma trận khoảng cách Hamming. Cộng lỗi theo từng khung và chia tổng lỗi cho tổng bit.
+\end{enumerate}
+Nhánh relay phát lại đúng ký hiệu nguồn nếu cờ bật. Bởi vậy dùng ký hiệu gốc cho tín hiệu chặng hai tương đương với dùng ký hiệu đã giải mã trong những hàng đang hoạt động. Nhiễu của một nhánh không được thêm vào kết quả khi relay im lặng.
+
+\subsection{Độ chính xác Monte Carlo}
+Chế độ \texttt{full} dùng lưới lý thuyết mỗi 1 dB và xét điểm Monte Carlo cách 5 dB ở Figs. 2--7. Điểm mô phỏng dừng sau một lô khi đạt ít nhất 200 lỗi bit hoặc 30 triệu ký hiệu. Điểm mà đường lý thuyết dự kiến dưới 10 lỗi trong giới hạn đó được ghi trạng thái riêng. Ký hiệu lỗi 0 cũng được giữ trong CSV và không vẽ trên trục log.
+
+Gọi \(F\) là số khung đã chạy, \(C_f\) là tổng số bit sai của khung \(f\) có \(L\) ký hiệu. Đặt \(U_f=C_f/(kL)\). Khi số khung cố định và các khung độc lập,
+\[
+ \widehat P_b=\frac1F\sum_f U_f,\qquad
+ \widehat{\mathrm{SE}}=\sqrt{\frac{\sum_f(U_f-\widehat P_b)^2}{F(F-1)}}.
+\]
+Cách tính theo khung giữ tương quan bit trong một ký hiệu và tương quan fading trong một khung. Thanh sai số \(\pm1{,}96\,\widehat{\mathrm{SE}}\) chỉ dùng cho thí nghiệm cỡ mẫu cố định với đủ lỗi. Giá trị SE của lần chạy dừng thích nghi được lưu làm thước đo dao động mô tả. Với 0 lỗi, SE chưa được ước lượng. Khi xác suất lỗi thấp, số lỗi thực tế có giá trị diễn giải hơn số chữ số trong BER.
+
+\subsection{Đối chứng và tổ chức mã nguồn}
+\begin{table}[!htbp]
+\centering
+\caption{Các kiểm thử chạy trong \texttt{tests/check\_project.m}.}
+\label{tab:tests}
+\begin{tabular}{p{.37\linewidth}p{.54\linewidth}}
+\toprule
+Đối chứng & Điều kiện nghiệm thu \\
+\midrule
+Điều chế, giải điều chế & \(E_s=1\), trả đúng chỉ số khi không nhiễu.\\
+4-PAM, \(N=0\) & Khớp công thức đóng độc lập ở 0, 10 và 20 dB.\\
+QPSK và 4-QAM & Khớp đường SC và MRC từ 0 đến 40 dB.\\
+Tích CDF và khai triển đóng & Khớp ở SNR vừa với các nhánh cùng trung bình, cho cả hai cách xử lý relay.\\
+SC và MRC & MRC có BER thấp hơn trong các ca đối chứng cùng bộ độ lợi.\\
+15 dB, 4-PAM, \(N=3\) & BER điều kiện theo ký hiệu khớp kiểm tra từng lớp. Monte Carlo cỡ mẫu cố định nằm trong 4 SE.\\
+BER nhỏ và khung dài & Đường SC có BER dương, giảm ở SNR cao. Cấu hình khung dài chạy đúng số khung và dùng chung độ lợi mỗi khung.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\texttt{constellation.m} dựng điểm và bảng Hamming. \texttt{detect.m} cắt ngưỡng PAM/QAM hoặc lượng tử pha PSK. \texttt{rayleigh\_df\_ber.m} thực hiện các dẫn xuất ở Mục 3. \texttt{rayleigh\_df\_mc.m} mô phỏng tín hiệu và ghi số lỗi theo khung. \texttt{experiment\_scenarios.m} chứa bộ tham số gốc. \texttt{model\_audit.m} chạy cỡ mẫu cố định cho thí nghiệm ký hiệu chung. \texttt{run\_all.m} sinh CSV và tách phần vẽ khỏi phần mô phỏng. Mỗi dòng CSV giữ SNR, điều chế, số relay, BER, số lỗi, số mẫu và seed khi áp dụng.
+
+Chạy trong thư mục gốc bằng lệnh \texttt{addpath('tests'); check\_project} và \texttt{run\_all('full')}. Để thay đổi độ lợi một kịch bản, sửa mảng \(\lambda=[\lambda_0,\lambda_{11},\ldots,\lambda_{1N},\lambda_{21},\ldots,\lambda_{2N}]\). Để so công thức theo ký hiệu, gọi \texttt{rayleigh\_df\_ber} với đối số cuối là \texttt{"symbol"}. Các tham số kênh được giữ cố định giữa đường lý thuyết và các điểm đối chứng.
