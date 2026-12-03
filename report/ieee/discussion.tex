@@ -1,4 +1,4 @@
-\section{Các khảo sát bổ sung}
+\section{CÁC KHẢO SÁT BỔ SUNG}
 \subsection{Tìm số relay tối ưu theo BER}
 \singleplot{ext1}{Tối thiểu hóa BER trong miền \(0\le N\le8\). Trái là 16-QAM, phải là bản đồ số relay tối ưu.}{p:optimal}
 Để giữ công bằng với Figs. 2--5, thí nghiệm chọn \(N\) với cùng số bit trên ký hiệu và cùng tổng công suất danh định. Với mỗi \((M,\rho_{\rm DT})\),
@@ -29,7 +29,7 @@ Trong Hình~\ref{p:audit}, 4-PAM có hai lớp biên và trong. Lấy \(u=\E Q(\
 Trong mô hình theo ký hiệu, lớp biên dùng trọng số Hamming \((1,1,-1)\), lớp trong dùng \((2,1,0)\). Trước khi lấy trung bình ở đích, giữ riêng xác suất relay và trọng số của từng lớp. Khi \(M=16\) với QAM vuông, lớp điểm được xác định bởi vị trí trên hai trục. Điểm góc có \(b_i=b_j=1\), điểm trên cạnh có một trục trong và lớp điểm trong có \(b_i=b_j=2\). Các lớp có SER khác nhau dù cùng chuẩn hóa \(E_s=1\). Nhóm dùng bốn giá trị SNR cho mỗi họ, cùng \(N=3\), và hai lý thuyết chia sẻ cùng thiết lập kênh.
 
 \begin{table}[!t]
-\caption{Đối chứng theo ký hiệu phát ở 15 dB}
+\caption{ĐỐI CHỨNG THEO KÝ HIỆU PHÁT Ở 15 DB}
 \label{p:auditdata}
 \centering
 \input{../tables/audit15}
@@ -38,13 +38,13 @@ Trong mô hình theo ký hiệu, lớp biên dùng trọng số Hamming \((1,1,-
 SE được tính từ lỗi bit theo mỗi khung độc lập. Với một ký hiệu trong khung, vẫn giữ được tương quan giữa các bit trong ký hiệu. Cỡ mẫu cố định cũng tránh việc dừng sớm khi dao động ngẫu nhiên vừa vượt ngưỡng lỗi. Thanh \(\pm1{,}96\) SE là khoảng xấp xỉ theo chuẩn. Khi có ít khung lỗi, tỷ lệ theo khung có thể lệch nhiều khỏi chuẩn. Không dùng SE bằng 0 để kết luận BER bằng 0.
 
 \input{diagnostics}
-\section{Kết luận}
+\section{KẾT LUẬN}
 Kết quả tái hiện cho thấy lợi ích của phân tập ở SNR cao, trong khi ở SNR thấp phần công suất bị chia cho những nút có thể không giải mã được làm thay đổi lựa chọn số relay. MRC cho SNR cao hơn SC trên cùng nhánh hợp lệ. SC dùng một bộ quyết định trên nhánh đã chọn. Mức cải thiện BER và đánh đổi công suất phụ thuộc cấu hình, nên chỉ suy rộng định tính ra ngoài miền đã mô phỏng.
 
 Trình tự kiểm tra trong bài dựa vào một ca truyền thẳng có công thức đóng, tương đương QPSK/4-QAM, đối chiếu cách tính đóng với tích CDF và đo Monte Carlo đúng tín hiệu băng gốc. Thí nghiệm ký hiệu chung cho thấy điều kiện hóa trước có thể thay đổi dự đoán BER ngay khi các liên kết vật lý độc lập. Khung dài làm tăng điều kiện để một relay được phép phát. Các giả thiết giới hạn gồm fading Rayleigh phẳng, CSI thu hoàn hảo, chuyển tiếp với phát hiện lỗi lý tưởng và phân bổ công suất đồng đều.
 
 \appendices
-\section{Hạt nhân đóng cho một nhánh mũ}
+\section{HẠT NHÂN ĐÓNG CHO MỘT NHÁNH MŨ}
 Khi \(\gamma\) có trung bình \(\mu\), lấy kỳ vọng trong \eqref{p:kernel} cho
 \begin{align}
   \overline G_\beta
@@ -57,12 +57,12 @@ Khi \(\gamma\) có trung bình \(\mu\), lấy kỳ vọng trong \eqref{p:kernel}
 
 Thay mỗi mật độ mũ trong khai triển SC bằng \eqref{p:j} với \(\mu=1/\alpha_J\) cho biểu thức đóng cho tất cả các hạt nhân. Dạng đóng dễ kiểm tra riêng các trường hợp đối xứng. Khi BER nhỏ, các hạng gần nhau có dấu trái ngược. Cách tính tích CDF trong \eqref{p:sc} tránh cộng đan dấu trong phân bố SNR. Trọng số Hamming có dấu vẫn được giữ để tính đúng BER của từng chòm sao.
 
-\section{Bậc phân tập ở SNR cao}
+\section{BẬC PHÂN TẬP Ở SNR CAO}
 Với \(z>0\) cố định, \(1-e^{-z/\mu_i}\) tỉ lệ với \(1/\rho\) khi \(\rho\) lớn. SER của một chặng Rayleigh cũng tỉ lệ với \(1/\rho\) vì biến đổi mũ trong biểu diễn góc bậc một theo \(1/\mu\). Do đó mỗi \(F_i(z)\) trong \eqref{p:cdf} có bậc \(1/\rho\). Nhân với nhánh trực tiếp cho bậc \(\rho^{-(N+1)}\). Kết quả đúng theo từng lớp ký hiệu hữu hạn với độ lợi dương.
 
 Với \(N+1\) thành phần không âm, \(\max_j\gamma_j\le\sum_j\gamma_j\le(N+1)\max_j\gamma_j\). Ghép hai bất đẳng thức cho xác suất ngắt MRC nằm giữa xác suất ngắt SC tại \(z/(N+1)\) và \(z\). Cả hai cận có bậc \(N+1\). BER có cùng bậc vì xác suất lỗi có cận trên dạng hàm mũ và vẫn dương trên khoảng SNR thu nhỏ hữu hạn. Với \(N\) cố định, \(\rho_{\rm DT}\) chỉ sai khác \(\rho\) bởi hệ số \(N+1\) nên không đổi bậc. Hai bộ kết hợp có thể khác hệ số nhưng cùng bậc phân tập trong mô hình này.
 
-\section{Thông số lặp lại và cách đọc CSV}
+\section{THÔNG SỐ LẶP LẠI VÀ CÁCH ĐỌC CSV}
 Trong MATLAB, thêm thư mục \texttt{tests} vào đường dẫn. Gọi \texttt{check\_project} để kiểm tra công thức, sau đó dùng \texttt{run\_all('full')} để tạo lại số liệu. Cấu hình từng Fig. được lưu trong mô-đun tạo kịch bản. Mảng đầu vào độ lợi có thứ tự \([\lambda_0,\lambda_{11},\ldots,\lambda_{1N},\lambda_{21},\ldots,\lambda_{2N}]\). Có thể giới hạn một tập hình và dựng lại PDF từ CSV. Cột seed thuộc từng điểm, nhờ vậy không phụ thuộc thứ tự duyệt các kịch bản.
 
 Với \(F\) khung, lỗi theo khung là \(C_f\) trên \(kL\) bit. Đặt \(U_f=C_f/(kL)\), \(\widehat P_b=F^{-1}\sum_f U_f\). SE theo khung là

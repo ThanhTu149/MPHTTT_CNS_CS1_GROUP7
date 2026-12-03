@@ -1,11 +1,11 @@
-\section{Giới thiệu}
+\section{GIỚI THIỆU}
 Một liên kết không dây có thể chịu fading sâu ngay cả khi công suất phát danh định không đổi. Các relay phân tán tạo thêm đường đi, giúp đích nhận được nhiều bản sao ít chịu biến thiên đồng thời. Bao và Kong \cite{bao} dẫn xuất BER cho mạng DF chọn lọc với đích dùng SC, rồi so sánh với MRC. Phân tập hợp tác có thể cải thiện xác suất truyền thành công, nhưng thêm relay tiêu tốn tài nguyên thời gian và chia nhỏ công suất phát trong một mô hình giữ ngân sách cố định \cite{laneman}.
 
 Bài viết tập trung vào ba câu hỏi. Thứ nhất, những bước từ xác suất giải mã ở relay đến BER tại đích cần được thực hiện thế nào để chạy được ở SNR cao? Thứ hai, các xu hướng của bài báo còn thấy được khi mô phỏng tín hiệu băng gốc với seed và ngưỡng dừng rõ ràng không? Thứ ba, ảnh hưởng của việc nhận cùng ký hiệu tại mọi relay có thể được tách khỏi sai số lấy mẫu như thế nào? Hai mở rộng về ngân sách relay và độ dài khung được giữ để khảo sát các giả thiết của mô hình.
 
 Mã MATLAB tổ chức riêng chòm sao, kênh, bộ kết hợp, phép tính lý thuyết và bộ chạy thí nghiệm. Dữ liệu từng điểm được lưu để so sánh đường cong, số lỗi thực tế và sai lệch giữa hai cách lập tập relay. Các số đo trong bài dùng BER trung bình trên bit nguồn. Chỉ tiêu này đánh giá xác suất sai của thông tin đã gửi và chưa quy đổi sang thông lượng theo số khe.
 
-\section{Mô hình mạng và chuẩn hóa}
+\section{MÔ HÌNH MẠNG VÀ CHUẨN HÓA}
 \subsection{Kênh truyền và thời gian}
 Mạng có một nguồn \(S\), một đích \(D\) và \(N\) relay \(R_i\). Trong khe 1, mọi relay và đích nhận cùng ký hiệu \(X\). Relay có khe riêng và chỉ phát lại nếu giải mã đúng. Đặt \(C\) là tập relay hoạt động, \(D_C=\{0\}\cup C\), với \(0\) là nhánh trực tiếp. Khi \(C=\emptyset\), đích giữ nhánh trực tiếp.
 

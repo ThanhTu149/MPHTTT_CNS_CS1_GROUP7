@@ -1,4 +1,4 @@
-\section{Thiết kế thí nghiệm và tái hiện}
+\section{THIẾT KẾ THÍ NGHIỆM VÀ TÁI HIỆN}
 \subsection{Thuật toán băng gốc}
 Một hàng dữ liệu biểu diễn một khung, với \(L=1\) trong tái hiện bài báo. Mỗi hàng chứa các chỉ số điều chế phát, một gain cho mỗi liên kết và các mẫu nhiễu độc lập theo chiều và ký hiệu. Tại relay, cân bằng kênh rồi chọn điểm chòm sao gần nhất. Relay hợp lệ khi tất cả chỉ số đã quyết định trong hàng bằng chỉ số gửi. Mỗi nhánh \(R_i\to D\) dùng độ lợi và nhiễu riêng. Chương trình sinh tín hiệu phát lại từ chỉ số nguồn trong những hàng hợp lệ, tương đương với phát lại kết quả giải mã đúng tại relay.
 
@@ -7,7 +7,7 @@ Nhánh \(S\to D\) khởi tạo SC hoặc MRC. Trong SC, phép so sánh gain di�
 Các lần tái hiện dùng tối đa \(3\times10^7\) ký hiệu mỗi điểm. Chương trình dừng sau một lô khi có ít nhất 200 bit sai hoặc đạt giới hạn. Lưới đường giải tích là 0 đến 40 dB, cách 1 dB. Lưới điểm Monte Carlo cách 5 dB. Điểm dự kiến dưới 10 lỗi trong giới hạn được bỏ qua từ trước. Dữ liệu ghi cả điểm đã chạy mà không thấy lỗi. Trên trục log, các điểm đó chỉ xuất hiện ở dạng trạng thái trong CSV. Điều này giảm thời gian cho những ca hiếm trong khi vẫn giữ toàn bộ đường giải tích.
 
 \begin{table}[!t]
-\caption{Các kịch bản tái hiện từ \cite{bao}}
+\caption{CÁC KỊCH BẢN TÁI HIỆN TỪ \cite{bao}}
 \label{p:scenarios}
 \centering
 \begin{tabular}{cllc}
@@ -52,11 +52,11 @@ So sánh ba họ với \(N=4\) giữ đồng nhất bộ gain và trục \(E_b/N
 \subsection{Điều kiện kênh và bộ kết hợp}
 Ở Hình~\ref{p:fig67}, bộ i.i.d. có gain trung bình 5 ở mọi chặng. Bộ i.n.d. có \(\lambda_0=1\), \(\lambda_1=(1{,}5;\,0{,}7;\,0{,}8)\) và \(\lambda_2=(0{,}5;\,1{,}3;\,1{,}2)\). Hai bộ thay đổi cả tính đồng phân bố lẫn giá trị trung bình. Khoảng cách theo BER vì thế không thể quy hoàn toàn cho tính i.i.d. hay i.n.d. Một khảo sát riêng về tính đồng nhất cần cố định tiêu chí mức gain trước khi biến thiên phân bố.
 
-Ở Fig. 7, dùng bốn relay và 16 điểm cho mỗi họ. Cả hai bộ kết hợp dùng một vector \(U(0,1)\) sinh với seed 6388392. Bài báo không công bố các giá trị của vector cụ thể. Bản tái hiện lưu giá trị chính xác trong CSV và đánh giá xu hướng. Tại 20 dB với 16-QAM, BER lý thuyết SC là \(3{,}115\times10^{-3}\) và MRC là \(7{,}378\times10^{-4}\) trên vector đã dùng. Với tập relay cố định, \(\gamma_{\rm MRC}\) là tổng nên không nhỏ hơn \(\gamma_{\rm SC}\). Cải thiện định lượng phụ thuộc gain và điều chế. Vì các đường khác biệt theo SNR, mức chênh lệch theo dB phải gắn với một ngưỡng BER cụ thể.
+Ở Fig. 7, dùng bốn relay và 16 điểm cho mỗi họ để so SC với MRC \cite{lee} (bản PDF gốc và trục tung đều đo BER, trong khi trang HTML IEEE Xplore ghi nhầm chú thích là SER). Cả hai bộ kết hợp dùng một vector \(U(0,1)\) sinh với seed 6388392. Bài báo không công bố các giá trị của vector cụ thể. Bản tái hiện lưu giá trị chính xác trong CSV và đánh giá xu hướng. Tại 20 dB với 16-QAM, BER lý thuyết SC là \(3{,}115\times10^{-3}\) và MRC là \(7{,}378\times10^{-4}\) trên vector đã dùng. Với tập relay cố định, \(\gamma_{\rm MRC}\) là tổng nên không nhỏ hơn \(\gamma_{\rm SC}\). Cải thiện định lượng phụ thuộc gain và điều chế. Vì các đường khác biệt theo SNR, mức chênh lệch theo dB phải gắn với một ngưỡng BER cụ thể.
 
 \subsection{Tóm tắt sai khác giữa mô phỏng và lý thuyết}
 \begin{table}[!t]
-\caption{Sai lệch tại các điểm Monte Carlo có ít nhất 200 bit sai}
+\caption{SAI LỆCH TẠI CÁC ĐIỂM MONTE CARLO CÓ ÍT NHẤT 200 BIT SAI}
 \label{p:mape}
 \centering
 \input{../tables/mape}

@@ -1,4 +1,4 @@
-\section{Phân bố SNR và BER trung bình}
+\section{PHÂN BỐ SNR VÀ BER TRUNG BÌNH}
 \subsection{Từ xác suất giải mã đến hàm phân bố SC}
 Theo mô hình trong \cite{bao}, đặt \(S_i=\Prb(\widehat X_i\ne X)\) sau khi lấy trung bình cả ký hiệu và fading chặng đầu. Xác suất một tập giải mã là
 \begin{equation}
@@ -38,10 +38,10 @@ Với MRC, các SNR cộng. Nhánh relay đóng góp khối xác suất \(S_i\) 
  \left[S_i+\frac{1-S_i}{1+s\mu_{2i}}\right].
  \label{p:mrc}
 \end{equation}
-Dạng này áp dụng với các nhánh khác nhau và bằng nhau. Khai triển phân thức đơn cho tổng mũ khi các \(\mu_i\) đôi một khác nhau. Khi có \(\mu_i=\mu_j\), dạng tích vẫn tính được trực tiếp.
+Dạng này áp dụng với các nhánh khác nhau và bằng nhau. Khai triển phân thức đơn theo \cite{lee} cho tổng mũ khi các \(\mu_i\) đôi một khác nhau. Khi có \(\mu_i=\mu_j\), dạng tích vẫn tính được trực tiếp.
 
 \subsection{PAM và QAM qua ngưỡng quyết định}
-Xác suất Gaussian \(Q\) có biểu diễn góc \cite{craig}
+Xác suất Gaussian \(Q\) có biểu diễn góc \cite{craig,simon}
 \begin{equation}
  G_\beta(a,\gamma)=\frac1\pi\int_0^\beta
      \exp\!\left(-\frac{a\gamma}{\sin^2t}\right)\mathrm dt.
@@ -73,7 +73,7 @@ SER là \(2T(\pi/M\mid\gamma)\). Để lấy BER, đặt \(\phi_d=(2d-1)\pi/M\) 
  P_b(\gamma)=\frac2k\sum_{d=1}^{M/2}
        (\overline h_d-\overline h_{d-1})\,T(\phi_d\mid\gamma).
 \end{equation}
-Mỗi miền pha được tính bằng hiệu hai đuôi. Nửa phải và trái của miền đối diện cùng mang độ dịch \(M/2\). Với QPSK, \(\overline h_1=1\), \(\overline h_2=2\). Hai góc \(\pi/4\) và \(3\pi/4\) cho \(a=1\). Ghép các miền tích phân dựa trên \(\sin(\pi-t)=\sin t\) thu \(P_b=Q(\sqrt{2\gamma})\), cũng là BER có điều kiện của 4-QAM. Đó là kiểm tra cho cả hệ số đuôi một phía lẫn quy đổi \(E_b/N_0\).
+Mỗi miền pha được tính bằng hiệu hai đuôi. Nửa phải và trái của miền đối diện cùng mang độ dịch \(M/2\). Với QPSK, \(\overline h_1=1\), \(\overline h_2=2\). Hai góc \(\pi/4\) và \(3\pi/4\) cho \(a=1\). Ghép các miền tích phân dựa trên \(\sin(\pi-t)=\sin t\) thu \(P_b=Q(\sqrt{2\gamma})\), cũng là BER có điều kiện của 4-QAM. Đó là kiểm tra cho cả hệ số đuôi một phía lẫn quy đổi \(E_b/N_0\). Đối chiếu bản in gốc \cite{bao}, hai lỗi ký hiệu đã được hiệu chỉnh: các PT. (16), (17), (27) cho QAM phải đánh chỉ số khoảng cách theo chỉ số ngưỡng \(l_1,l_2\) như \cite{cho} thay vì \(u,v\), và PT. (24b) cho PSK phải dùng \(\sin\theta_L\) đồng nhất với \cite{chennakeshu} thay vì \(\cos\theta_L\).
 
 \subsection{Trung bình theo ký hiệu phát}
 Phương trình \eqref{p:set} dùng SER trung bình, nhưng mỗi lần phát tất cả relay nhận cùng \(x\). Đặt \(p_i(x)=1-S_i(x)\). Với \(i\ne j\), xác suất hai relay hoạt động là \(\E_X[p_i(X)p_j(X)]\), trong khi \eqref{p:set} cho \(\E p_i\,\E p_j\). Hiệu là hiệp phương sai của hai xác suất thành công theo ký hiệu. Với PAM đối xứng, mọi relay đều dễ giải mã điểm biên hơn điểm trong. Hiệp phương sai này dương nếu hai chặng đầu hữu hạn và ký hiệu có cả hai lớp. Ngoài ra khi đích cũng giải cùng \(x\), hạt nhân Hamming cần được tính với chính \(x\).

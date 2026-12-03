@@ -37,7 +37,7 @@
 \node[station,right=of s] (r) {Relay \(R_i\)};
 \node[station,right=of r] (d) {Đích \(D\)};
 \draw[->] (s) -- node[above]{1} (r);
-\draw[->] (r) -- node[above]{2} (d);
+\draw[->] (r) -- node[above]{\(i+1\)} (d);
 \draw[->] (s.south) to[bend right=24] node[below]{1} (d.south);
 \end{tikzpicture}\end{center}
 \begin{itemize}
@@ -103,6 +103,24 @@ Fig. 6 thay đổi cả mức độ lợi. Fig. 7 dùng chung một vector gain 
 Số relay tối ưu phụ thuộc SNR và điều chế. Khi xét khung, relay chỉ phát nếu cả khung được giải mã đúng.
 \sourcecredit{Nhóm 7, hai thí nghiệm mở rộng}
 \note{Kênh giữ nguyên trong một khung. Mô hình phát hiện lỗi lý tưởng bỏ qua CRC lọt lỗi và chi phí bit kiểm tra.}
+\end{frame}
+
+\begin{frame}{Kiểm chứng giả thiết SER trung bình và ký hiệu phát chung}
+\begin{center}
+\includegraphics[width=.84\linewidth,height=.54\textheight,keepaspectratio]{audit.pdf}
+\end{center}
+\vspace{1mm}
+Ở 15 dB (\(N=3\), cỡ mẫu cố định 5 triệu ký hiệu), điều kiện theo ký hiệu phát chung \(x\) giảm sai khác so với Monte Carlo từ \textbf{5,91 SE} xuống \textbf{1,68 SE} (4-PAM) và từ \textbf{5,03 SE} xuống \textbf{0,13 SE} (16-QAM).
+\sourcecredit{Nhóm 7, thí nghiệm \texttt{model\_audit.m} --- thanh sai số \(\pm 1{,}96\) SE theo khung một ký hiệu}
+\note{Với 4-PAM và 16-QAM, điểm trong có SER cao hơn điểm biên nên trạng thái giải mã giữa các relay tương quan dương theo ký hiệu phát chung x.}
+\end{frame}
+
+\begin{frame}{Tách mức gain Fig. 6 và độ ổn định số ở SNR cao}
+\plotpair{gain_matched}{sc_tail}
+\vspace{2mm}
+Cố định trung bình gain bằng 1 tách phần dịch \textbf{+6,99 dB} ở Fig. 6 khỏi hiệu ứng không đồng nhất (tỷ số 1,171 ở 15 dB). Ở 40 dB (\(N=6\)), khai triển đan dấu lệch \textbf{9,66 lần} so với tích CDF (độ dốc \textbf{6,98}).
+\sourcecredit{Nhóm 7, thí nghiệm \texttt{reproduction\_diagnostics.m}}
+\note{Tích phân tích CDF với expm1 tránh triệt tiêu số học khi BER xuống dưới 10^-12, giữ đúng bậc phân tập N+1=7.}
 \end{frame}
 
 \begin{frame}{Điều kiện đọc kết quả}

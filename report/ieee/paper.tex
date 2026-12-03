@@ -31,8 +31,29 @@
 \renewcommand{\abstractname}{Tóm tắt}
 \renewcommand{\IEEEkeywordsname}{Từ khóa}
 \renewcommand{\figurename}{Hình}
-\renewcommand{\tablename}{Bảng}
-\renewcommand{\refname}{Tài liệu tham khảo}
+\renewcommand{\tablename}{BẢNG}
+\renewcommand{\appendixname}{PHỤ LỤC}
+\renewcommand{\refname}{TÀI LIỆU THAM KHẢO}
+% Replace IEEEtran \scshape in headings and table captions to avoid broken Vietnamese small caps in Times New Roman.
+\makeatletter
+\def\section{\@startsection{section}{1}{\z@}{1.5ex plus 1.5ex minus 0.5ex}%
+  {0.7ex plus 1ex minus 0ex}{\normalfont\normalsize\centering}}%
+\long\def\@makecaption#1#2{%
+  \ifx\@captype\@IEEEtablestring%
+    \footnotesize\bgroup\par\centering\@IEEEtabletopskipstrut%
+    {\normalfont\footnotesize #1}\\{\normalfont\footnotesize #2}\par\addvspace{0.5\baselineskip}\egroup%
+    \@IEEEtablecaptionsepspace%
+  \else%
+    \@IEEEfigurecaptionsepspace%
+    \setbox\@tempboxa\hbox{\normalfont\footnotesize {#1.}\nobreakspace\nobreakspace #2}%
+    \ifdim \wd\@tempboxa >\hsize%
+      \setbox\@tempboxa\hbox{\normalfont\footnotesize {#1.}\nobreakspace\nobreakspace}%
+      \parbox[t]{\hsize}{\normalfont\footnotesize\noindent\unhbox\@tempboxa#2}%
+    \else%
+      \hbox to\hsize{\normalfont\footnotesize\hfil\box\@tempboxa\hfil}%
+    \fi%
+  \fi}
+\makeatother
 \begin{document}
 \title{Tỷ lệ lỗi bit của hệ thống chuyển tiếp\\ Decode-and-Forward trên kênh Rayleigh}
 \author{Nhóm~7%

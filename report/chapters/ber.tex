@@ -42,10 +42,10 @@ Hạng biên bằng không vì \(F_{\rm SC}(0)=0\) và \(F_{\rm SC}(\infty)=1\).
  \Lap_{\rm MRC}(s)=\frac{1}{1+s\mu_0}
        \prod_{i=1}^N\left[S_i+\frac{1-S_i}{1+s\mu_{2i}}\right].
 \]
-Dạng tích áp dụng cả khi các \(\mu_i\) trùng nhau. Với tập hoạt động cố định và \(\mu_j\) đôi một khác nhau, khai triển phân thức đơn cho tổng các biến đổi mũ với trọng số \(w_j=\prod_{\ell\ne j}\mu_j/(\mu_j-\mu_\ell)\). Trường hợp độ lợi trùng nhau tạo cực bội, vì vậy dạng tích thuận tiện hơn và tránh chia cho hiệu nhỏ.
+Dạng tích áp dụng cả khi các \(\mu_i\) trùng nhau. Với tập hoạt động cố định và \(\mu_j\) đôi một khác nhau, khai triển phân thức đơn theo \cite{lee} cho tổng các biến đổi mũ với trọng số \(w_j=\prod_{\ell\ne j}\mu_j/(\mu_j-\mu_\ell)\). Trường hợp độ lợi trùng nhau tạo cực bội, vì vậy dạng tích thuận tiện hơn và tránh chia cho hiệu nhỏ.
 
 \subsection{Bước 3. Hạt nhân lỗi có điều kiện}
-Đặt \(Q(u)=\Prb(Z>u)\) với \(Z\sim\mathcal N(0,1)\). Tích phân Gaussian được viết theo góc \cite{craig},
+Đặt \(Q(u)=\Prb(Z>u)\) với \(Z\sim\mathcal N(0,1)\). Tích phân Gaussian được viết theo góc \cite{craig,simon},
 \begin{align}
  Q(\sqrt{2a\gamma})&=\frac{1}{\pi}\int_0^{\pi/2}
           e^{-a\gamma/\sin^2\theta}\,\mathrm d\theta,\\
@@ -89,7 +89,7 @@ SER bằng \(2T(\pi/M\mid\gamma)\) do hai đuôi đối xứng. Đặt \(\phi_d=
 Hệ số \(1/(2\pi)\) thuộc đuôi một phía. Đưa \(1/\pi\) vào định nghĩa này sẽ làm BER và SER nhân đôi. Với QPSK, \(\overline h_1=1,\overline h_2=2\). Hai tích phân có cận \(3\pi/4\) và \(\pi/4\), cùng \(a=1\). Dùng đối xứng \(\sin^2(\pi-t)=\sin^2t\), tổng cho \(P_b=Q(\sqrt{2\gamma})\), bằng 4-QAM.
 
 \paragraph{Đối chiếu ký hiệu của bài báo.}
-Trong \cite[PT. (16), (17), (27)]{bao}, bản in viết \(V_u,V_v\) trong các tổng theo ngưỡng. Với hai trục có lần lượt \(I,J\) mức, hệ số khoảng cách ở ngưỡng thứ \(l+1\) là \(3\log_2(IJ)(2l+1)^2/(I^2+J^2-2)\), nên chỉ số cần đi theo ngưỡng \(l_1,l_2\). Kiểm tra \(I=J=2\) cho ngưỡng đầu \(a_1=1\). Với PSK, PT. (24b) của bản in dùng \(\cos\theta_L\) trong \(\mu_L\), trong khi \(\mu_U\) ở PT. (24a) dùng \(\sin\theta_U\). Hai biên đi vào cùng một nguyên hàm của mật độ pha, nên phải thay giá trị biên vào cùng hàm lượng giác. Tích phân đuôi ở trên dẫn lại từ hình học và dùng cùng \(\sin^2\phi\) cho mọi biên. Các ca 4-QAM và QPSK kiểm tra độc lập hai cách hiểu này.
+Trong \cite[PT. (16), (17), (27)]{bao}, bản in viết \(V_u,V_v\) trong các tổng theo ngưỡng. Với hai trục có lần lượt \(I,J\) mức, hệ số khoảng cách ở ngưỡng thứ \(l+1\) theo \cite{cho} là \(3\log_2(IJ)(2l+1)^2/(I^2+J^2-2)\), nên chỉ số cần đi theo ngưỡng \(l_1,l_2\). Kiểm tra \(I=J=2\) cho ngưỡng đầu \(a_1=1\). Với PSK, PT. (24b) của bản in dùng \(\cos\theta_L\) trong \(\mu_L\), trong khi \(\mu_U\) ở PT. (24a) và nguồn gốc \cite{chennakeshu} đều dùng \(\sin\). Hai biên đi vào cùng một nguyên hàm của mật độ pha, nên phải thay giá trị biên vào cùng hàm lượng giác. Tích phân đuôi ở trên dẫn lại từ hình học và dùng cùng \(\sin^2\phi\) cho mọi biên. Các ca 4-QAM và QPSK kiểm tra độc lập hai cách hiểu này.
 \subsection{Bước 4. Trung bình trên fading và biểu thức đóng}
 Với các biểu thức góc ở trên, phép lấy kỳ vọng thay \(e^{-a\gamma/\sin^2t}\) bằng \(\Lap(a/\sin^2t)\). Các thành phần riêng bị chặn nên có thể đổi thứ tự tích phân và kỳ vọng. Với một nhánh mũ trung bình \(\mu\), đặt \(A=a\mu\) và \(r=\sqrt{A/(1+A)}\). Khi \(0<\beta<\pi\),
 \begin{align}
@@ -105,7 +105,7 @@ Trong mô hình ký hiệu chung, mỗi \(x\) có cả \(S_i(x)\) lẫn kernel H
 \[
  \overline P_b=M^{-1}\sum_x\E[P_{b|x}(\gamma_{\rm out})\mid X=x].
 \]
- Mô hình giấy dùng kernel Hamming đã bình quân và các \(S_i\) đã bình quân. Hai cách cho cùng kết quả trong ca truyền thẳng \(N=0\) và ở chòm sao có SER bất biến theo ký hiệu.
+Mô hình của bài báo dùng kernel Hamming đã bình quân và các \(S_i\) đã bình quân. Hai cách cho cùng kết quả trong ca truyền thẳng \(N=0\) và ở chòm sao có SER bất biến theo ký hiệu.
 
 \subsection{Bước 5. Bậc phân tập và điều kiện áp dụng}
 Với \(z>0\) cố định, \(1-e^{-z/(\rho\lambda)}\) có bậc \(1/\rho\). SER chặng đầu trên một nhánh Rayleigh có bậc \(1/\rho\) từ \eqref{eq:primitive} hoặc từ tích biến đổi. Mỗi ngoặc relay trong \eqref{eq:product} có bậc \(1/\rho\), kể cả khi tính riêng một lớp ký hiệu. Do đó \(F_{\rm SC}(z)\) có bậc \(\rho^{-(N+1)}\). Sự kiện tất cả nhánh nhỏ hơn \(z/(N+1)\) kéo theo tổng nhỏ hơn \(z\), và tổng nhỏ hơn \(z\) kéo theo cực đại nhỏ hơn \(z\). Hai cận này cho bậc phân tập MRC giống SC. Trên khoảng SNR thu hữu hạn, xác suất lỗi có cận dương trên một khoảng hẹp. Ở SNR thu lớn, lỗi có cận trên dạng hàm mũ. Hai tính chất nối bậc của phân bố với bậc suy giảm BER. Kết luận cần \(\lambda_i>0\), độc lập kênh và \(N\) cố định. Giá trị BER tại SNR hữu hạn còn phụ thuộc điều chế và hệ số độ lợi.
