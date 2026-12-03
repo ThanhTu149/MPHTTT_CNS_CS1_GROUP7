@@ -1,0 +1,117 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fontspec}
+\setsansfont{Arial}
+\usepackage{graphicx,booktabs,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{HTML}{122742}
+\definecolor{teal}{HTML}{006B65}
+\setbeamercolor{normal text}{fg=navy,bg=white}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{frametitle}{fg=navy}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hbox to \paperwidth{\hfil\scriptsize\insertframenumber\hskip 7mm}\vskip2mm}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\graphicspath{{../../results/figures/}}
+\newcommand{\plotpair}[2]{\hbox to \linewidth{\includegraphics[width=.49\linewidth]{#1.pdf}%
+\hfil\includegraphics[width=.49\linewidth]{#2.pdf}}}
+\newcommand{\sourcecredit}[1]{\vfill{\scriptsize\color{teal}#1}}
+\begin{document}
+
+\begin{frame}[plain]\noindent
+{\small NHÓM 7 \quad MÔ PHỎNG HỆ THỐNG TRUYỀN THÔNG\par}
+\vspace{1.1cm}
+{\LARGE\bfseries BER của hệ thống chuyển tiếp DF\\trên kênh Rayleigh\par}
+\vspace{.45cm}
+{\large Tái hiện Bao và Kong bằng MATLAB R2026b\par}
+\vfill
+{\itshape Tháng 12 năm 2026}
+\note{Câu hỏi nghiên cứu: với tổng công suất cố định, relay và bộ kết hợp thay đổi BER như thế nào?}
+\end{frame}
+
+\begin{frame}{Cùng ngân sách SNR cho mọi cấu hình}
+\begin{center}
+\begin{tikzpicture}[node distance=13mm,>=Stealth,
+ station/.style={draw=teal,rounded corners,minimum width=26mm,minimum height=9mm}]
+\node[station] (s) {Nguồn \(S\)};
+\node[station,right=of s] (r) {Relay \(R_i\)};
+\node[station,right=of r] (d) {Đích \(D\)};
+\draw[->] (s) -- node[above]{1} (r);
+\draw[->] (r) -- node[above]{2} (d);
+\draw[->] (s.south) to[bend right=24] node[below]{1} (d.south);
+\end{tikzpicture}\end{center}
+\begin{itemize}
+\item Khe 1. Nguồn phát tới đích và tất cả relay.
+\item Các khe sau. Chỉ relay giải mã đúng mới chuyển tiếp.
+\item SNR danh định trên một nút là \(\rho_{\rm DT}/(N+1)\).
+\end{itemize}
+\sourcecredit{Bao và Kong (2009), Mục II và IV}
+\note{Khi một relay im lặng, phần ngân sách của nó không được dồn sang nút khác.}
+\end{frame}
+
+\begin{frame}{SC chọn nhánh mạnh nhất}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\textbf{Lý thuyết}
+\[
+  \gamma_{\rm SC}=\max(\gamma_0,\gamma_{2,i}: i\in\mathcal C).
+\]
+CDF đầu ra là tích CDF của các nhánh độc lập. Relay im lặng có SNR bằng 0.
+\end{column}
+\begin{column}{.48\textwidth}
+\textbf{Monte Carlo}
+\begin{itemize}
+\item Mã Gray và \(E_s=1\).
+\item \(N_0/2\) trên mỗi chiều thực.
+\item Đếm bit sai sau giải điều chế.
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{5mm}
+Dùng tích CDF và \texttt{expm1} để tính ổn định ở vùng BER thấp.
+\sourcecredit{Bao và Kong (2009), Mục III. Mô phỏng của Nhóm 7}
+\note{Các nhánh MRC cộng SNR. Các điểm BER rất thấp chủ yếu có bằng chứng từ lý thuyết vì lấy mẫu thô thấy quá ít lỗi.}
+\end{frame}
+
+\begin{frame}{Lợi ích của relay thay đổi theo SNR}
+\plotpair{fig2}{fig3}
+\vspace{3mm}
+Ở SNR thấp, chia công suất cho nhiều nút có thể làm chặng đầu kém tin cậy. Khi SNR tăng, hiệu ứng phân tập giúp BER giảm nhanh.
+\sourcecredit{Nhóm 7, Figs. 2 và 3 theo cấu hình của Bao và Kong (2009)}
+\note{So các đường cùng màu để giữ bậc điều chế cố định. Đường là kỳ vọng lý thuyết, điểm là Monte Carlo.}
+\end{frame}
+
+\begin{frame}{QPSK và 4-QAM có cùng BER}
+\plotpair{fig4}{fig5}
+\vspace{3mm}
+Hai chòm sao Gray tương đương sau phép xoay. Trong mỗi họ, bậc điều chế lớn hơn cho BER cao hơn ở cùng tổng \(E_b/N_0\).
+\sourcecredit{Nhóm 7, Figs. 4 và 5 theo cấu hình của Bao và Kong (2009)}
+\note{Không suy ra SER bằng cách nhân BER với số bit trong mọi vùng SNR.}
+\end{frame}
+
+\begin{frame}{Độ lợi kênh và bộ kết hợp}
+\plotpair{fig6}{fig7}
+\vspace{3mm}
+Fig. 6 thay đổi cả mức độ lợi. Fig. 7 dùng chung một vector gain \(U(0,1)\) cho SC và MRC.
+\sourcecredit{Nhóm 7, Figs. 6 và 7 theo cấu hình của Bao và Kong (2009)}
+\note{Bài báo không công bố vector gain cụ thể của Fig. 7. Nhóm tái hiện xu hướng trên một hiện thực cố định.}
+\end{frame}
+
+\begin{frame}{Số relay tối ưu và chuyển tiếp theo khung}
+\plotpair{ext1}{ext2}
+\vspace{3mm}
+Số relay tối ưu phụ thuộc SNR và điều chế. Khi xét khung, relay chỉ phát nếu cả khung được giải mã đúng.
+\sourcecredit{Nhóm 7, hai thí nghiệm mở rộng}
+\note{Kênh giữ nguyên trong một khung. Mô hình phát hiện lỗi lý tưởng bỏ qua CRC lọt lỗi và chi phí bit kiểm tra.}
+\end{frame}
+
+\begin{frame}{Điều kiện đọc kết quả}
+\begin{itemize}
+\item So sánh số relay tại cùng tổng \(E_b/N_0\).
+\item Khi Monte Carlo cho ít lỗi, đọc kèm số bit và số lỗi trong CSV.
+\item SC xử lý một nhánh. MRC kết hợp tất cả nhánh đã thu hợp lệ.
+\end{itemize}
+\sourcecredit{\href{https://doi.org/10.1109/JCN.2009.6388392}{Bao và Kong, Journal of Communications and Networks, 2009}}
+\note{Ở BER \(10^{-12}\), cần khoảng \(10^{14}\) bit để quan sát trung bình 100 lỗi.}
+\end{frame}
+\end{document}

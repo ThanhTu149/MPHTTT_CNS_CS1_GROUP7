@@ -1,0 +1,161 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[unicode,hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\makeatletter\newcommand{\captionof}[2]{\refstepcounter{#1}\par\smallskip{\small\textbf{\csname #1name\endcsname~\csname the#1\endcsname.} #2}\par}\makeatother
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\graphicspath{{../results/figures/}}
+\newcommand{\reportplot}[3]{%
+  \begin{minipage}{.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{#1.pdf}
+    \captionof{figure}{#2}\label{#3}
+  \end{minipage}}
+\begin{document}
+\begin{titlepage}
+\centering
+{\large TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI TP. HỒ CHÍ MINH\par}
+\vspace{7mm}
+{\large MÔ PHỎNG HỆ THỐNG TRUYỀN THÔNG\par}
+\vspace{28mm}
+{\large\bfseries BÁO CÁO ĐỒ ÁN NHÓM 7\par}
+\vspace{9mm}
+{\LARGE\bfseries Tỷ lệ lỗi bit của hệ thống chuyển tiếp\\
+Decode-and-Forward trên kênh Rayleigh\par}
+\vspace{10mm}
+{\large Tái hiện kết quả của Bao và Kong (2009)\\
+bằng MATLAB R2026b\par}
+\vfill
+{\large TP. Hồ Chí Minh, tháng 12 năm 2026\par}
+\end{titlepage}
+
+\tableofcontents
+\vspace{7mm}
+\section{Mục tiêu}
+Báo cáo tái hiện các kịch bản 2--7 của Bao và Kong \cite{bao2009} cho hệ thống chuyển tiếp giải mã rồi chuyển tiếp (DF) có chọn lọc. Ba họ điều chế là PAM, QAM vuông và PSK mã Gray. BER được tính bằng kỳ vọng xác suất và kiểm tra bằng mô phỏng Monte Carlo băng gốc. Hai thí nghiệm bổ sung khảo sát số relay cho BER thấp nhất và việc ra quyết định chuyển tiếp theo khung.
+
+\section{Mô hình hệ thống}
+Một nguồn \(S\) gửi trong khe TDMA đầu tiên. Trong các khe dành cho relay, chỉ những relay giải mã đúng mới phát lại ký hiệu. Đích \(D\) luôn thu được nhánh trực tiếp. Các liên kết có fading Rayleigh phẳng độc lập với độ lợi công suất \(g=|h|^2\) phân bố mũ trung bình \(\lambda\). Bộ thu biết kênh và thực hiện bù pha lý tưởng.
+
+\begin{center}
+\begin{tikzpicture}[node distance=19mm,>=Stealth,
+ nodebox/.style={draw,rounded corners=2pt,minimum width=26mm,minimum height=9mm}]
+\node[nodebox] (s) {Nguồn \(S\)};
+\node[nodebox,right=of s] (r) {Relay \(R_i\)};
+\node[nodebox,right=of r] (d) {Đích \(D\)};
+\draw[->] (s) -- node[above]{\(S\to R_i\)} (r);
+\draw[->] (r) -- node[above]{\(R_i\to D\)} (d);
+\draw[->] (s.south) to[bend right=27] node[below]{\(S\to D\)} (d.south);
+\end{tikzpicture}
+\captionof{figure}{Luồng tín hiệu của hệ thống chuyển tiếp DF có chọn lọc.}
+\end{center}
+
+Cố định tổng SNR phát trên mỗi bit \(\rho_{\mathrm{DT}}\) và đặt \(\rho=\rho_{\mathrm{DT}}/(N+1)\) cho từng nút. Công suất danh định của relay im lặng không được phân bổ lại. Với tập relay hoạt động \(\mathcal C\), hai bộ kết hợp có SNR tại đích
+\[
+  \gamma_{\mathrm{SC}}=\max(\gamma_0,\{\gamma_{2,i}:i\in\mathcal C\}),\qquad
+  \gamma_{\mathrm{MRC}}=\gamma_0+\sum_{i\in\mathcal C}\gamma_{2,i}.
+\]
+
+\clearpage
+\section{Tính BER lý thuyết}
+Gọi \(S_i\) là xác suất lỗi ký hiệu của chặng \(S\to R_i\) và \(\mu=\rho\lambda\) là SNR trung bình của một nhánh. Lấy trung bình trên tất cả tập relay giải mã đúng tương đương với việc xem mỗi nhánh chuyển tiếp có SNR bằng 0 với xác suất \(S_i\). Với \(x\ge 0\), hàm phân bố đầu ra SC là
+\[
+ F_{\mathrm{SC}}(x)=(1-e^{-x/\mu_0})
+   \prod_{i=1}^{N}\big[S_i+(1-S_i)(1-e^{-x/\mu_{2,i}})\big].
+\]
+Khai triển tích cho tổng xen dấu tương ứng với mô hình tập giải mã của bài báo. Chương trình dùng tích trực tiếp và \texttt{expm1} cho các đối số nhỏ. Để tính trung bình những hạng \(e^{-s\gamma}\) với \(s>0\), dùng tích phân xác định
+\[
+ \mathbb E[e^{-s\gamma_{\mathrm{SC}}}]
+   = \int_0^\infty e^{-t}F_{\mathrm{SC}}(t/s)\,dt .
+\]
+Với MRC, tính độc lập giữa các nhánh cho
+\[
+ \mathbb E[e^{-s\gamma_{\mathrm{MRC}}}]
+ =\frac{1}{1+s\mu_0}\prod_{i=1}^{N}
+ \left[S_i+\frac{1-S_i}{1+s\mu_{2,i}}\right].
+\]
+
+\textbf{PAM và QAM.} Từ ngưỡng quyết định và khoảng cách Hamming giữa các nhãn Gray, BER có điều kiện là tổng có trọng số của các xác suất vượt ngưỡng Gauss. QAM vuông được tách thành hai trục PAM. SER QAM có điều kiện bằng một trừ tích xác suất quyết định đúng từng trục.
+
+\textbf{PSK.} Gọi \(\theta\) là sai lệch pha của ký hiệu thu sau bù pha và đặt \(k=\log_2 M\). Với \(0<\phi<\pi\), xác suất vượt một phía là
+\[
+ \Pr\{\theta>\phi\mid\gamma\}
+ = \frac{1}{2\pi}\int_0^{\pi-\phi}
+    \exp\!\left(-\frac{k\gamma\sin^2\phi}{\sin^2 t}\right)\,dt .
+\]
+Hiệu hai xác suất tại các biên miền quyết định cho xác suất chuyển ký hiệu. BER dùng trọng số khoảng cách Hamming và lấy trung bình trên các ký hiệu phát. Cách xây dựng theo ngưỡng PAM và biên pha PSK đối chiếu được với các trường hợp riêng của bài báo. Kiểm thử xác nhận QPSK và 4-QAM mã Gray cho cùng BER.
+
+\section{Thiết kế mô phỏng Monte Carlo}
+Chòm sao được chuẩn hóa \(E_s=1\). Với \(k\) bit trên một ký hiệu, \(N_0=1/(k\rho)\). Sau bù pha, tín hiệu trên một nhánh là \(\sqrt{g}\,x+n\), trong đó mỗi thành phần nhiễu thực có phương sai \(N_0/2\). Với PAM chỉ cần thành phần thực. Mỗi relay chọn điểm chòm sao gần nhất và chuyển tiếp nếu giải mã đúng. Đích kết hợp nhánh hợp lệ rồi đếm bit sai theo mã Gray.
+
+Mỗi điểm chạy chuẩn dùng seed cố định, dừng sau một lô khi có ít nhất 200 lỗi bit hoặc đạt 2 triệu ký hiệu. Các điểm dự kiến dưới 10 lỗi tại giới hạn chỉ có đường lý thuyết. Các điểm 0 lỗi không xuất hiện trên trục log. CSV lưu số lỗi và số bit thực tế.
+
+\clearpage
+\section{Kết quả}
+\subsection{Tái hiện Figs. 2--5}
+\noindent\reportplot{fig2}{Fig. 2 của bài báo. PAM theo số relay.}{fig:pam}\hfill
+\reportplot{fig3}{Fig. 3 của bài báo. QAM theo số relay.}{fig:qam}
+
+\vspace{6mm}
+\noindent\reportplot{fig4}{Fig. 4 của bài báo. PSK theo số relay.}{fig:psk}\hfill
+\reportplot{fig5}{Fig. 5 của bài báo. So sánh các họ điều chế.}{fig:compare}
+
+\vspace{5mm}
+Hình \ref{fig:pam}--\ref{fig:psk} cho thấy lợi ích của phân tập khi SNR tăng. Ở vùng SNR thấp, việc chia công suất cho nhiều nút có thể làm SNR chặng đầu giảm đủ để triệt tiêu lợi ích của relay. Trong Hình \ref{fig:compare}, QPSK và 4-QAM trùng nhau. Cùng họ điều chế, khi bậc tăng thì BER tăng ở cùng tổng SNR trên mỗi bit.
+
+\input{metrics.tex}
+
+\clearpage
+\subsection{Tái hiện Figs. 6--7}
+\noindent\reportplot{fig6}{Fig. 6 của bài báo. Hai bộ độ lợi kênh.}{fig:gains}\hfill
+\reportplot{fig7}{Fig. 7 của bài báo. SC và MRC.}{fig:combining}
+
+\vspace{4mm}
+Trong Hình \ref{fig:gains}, bộ i.i.d. dùng \(\lambda=5\) cho mọi nhánh. Bộ i.n.d. dùng \(\lambda_0=1\), \(\lambda_1=(1.5,0.7,0.8)\) và \(\lambda_2=(0.5,1.3,1.2)\). Gain cao hơn ở toàn bộ nhánh cùng góp phần tạo chênh lệch BER. Hình \ref{fig:combining} dùng cùng một vector độ lợi \(U(0,1)\) cho SC và MRC với \(N=4\). Seed và vector được lưu trong dự án. Bài báo công bố phân bố nhưng không công bố vector cụ thể, nên đánh giá tập trung vào xu hướng MRC cải thiện BER.
+
+\subsection{Hai thí nghiệm mở rộng}
+\noindent\reportplot{ext1}{BER theo số relay và số relay tối ưu.}{fig:optimal}\hfill
+\reportplot{ext2}{Chuyển tiếp chọn lọc theo khung.}{fig:frame}
+
+\vspace{4mm}
+Hình \ref{fig:optimal} quét \(N=0,\ldots,8\) với cùng ngân sách SNR. Giá trị tối ưu là giá trị giảm BER nhiều nhất trong miền quét. Hình \ref{fig:frame} xét khung dài 1, 10 và 100 ký hiệu. Kênh cố định trong khung, độc lập giữa các khung. Relay chỉ phát nếu mọi ký hiệu trong khung được giải mã đúng. Mô hình phát hiện lỗi lý tưởng chưa tính overhead và lỗi lọt của CRC thực tế. Lỗi bit có thể tương quan trong cùng khung.
+
+\clearpage
+\subsection{Sai lệch mô phỏng và lý thuyết}
+Bảng \ref{tab:mape} tính sai lệch tuyệt đối tương đối trung bình (MAPE) trên các điểm có ít nhất 200 lỗi mô phỏng. Đây là mức sai lệch trung bình trên tập điểm đã đủ số lỗi, không phải giới hạn cho từng điểm. Chênh lệch theo từng cấu hình và các điểm hiếm vẫn được giữ trong CSV.
+
+\begin{center}
+\captionof{table}{Đối chiếu Monte Carlo và lý thuyết trên tập điểm đủ lỗi.}\label{tab:mape}
+\begin{tabular}{lrrrrrr}
+\toprule
+Fig. của bài báo & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+Số điểm & 57 & 53 & 45 & 42 & 31 & 39\\
+MAPE (\%) & 4,74 & 3,49 & 1,59 & 2,76 & 3,54 & 2,78\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Các điểm BER thấp cần nhiều ký hiệu hơn để có cùng độ chính xác. Chẳng hạn, tại BER \(10^{-7}\), hai triệu ký hiệu 4-PAM chỉ cho trung bình \(0{,}4\) lỗi bit. Đường lý thuyết vẫn xác định được ở SNR cao nhờ tích CDF, trong khi Monte Carlo trực tiếp chỉ cung cấp các điểm kiểm tra ở những vùng có đủ quan sát.
+
+
+\section{Kết luận}
+SC chỉ dùng một nhánh ở đích, trong khi MRC tận dụng nhiều phép đo hợp lệ. Khi tổng công suất cố định, số relay cho BER nhỏ nhất phụ thuộc cả SNR lẫn điều chế. Khi áp dụng DF chọn lọc theo khung, độ dài khung và giả thiết phát hiện lỗi ảnh hưởng trực tiếp đến xác suất có relay hỗ trợ.
+
+\begin{thebibliography}{1}
+\bibitem{bao2009}
+V. N. Q. Bao and H. Y. Kong,
+\emph{An exact closed-form expression for bit error rate of decode-and-forward relaying using selection combining over Rayleigh fading channels},
+Journal of Communications and Networks, vol. 11, no. 5, pp. 480--488, Oct. 2009.
+\href{https://doi.org/10.1109/JCN.2009.6388392}{doi:10.1109/JCN.2009.6388392}.
+\end{thebibliography}
+\end{document}
