@@ -5,7 +5,8 @@
 ## Hồ sơ nộp
 
 - [Báo cáo chi tiết PDF](report/main.pdf) và [nguồn LaTeX](report/main.tex). Phần lý thuyết dẫn từ xác suất xác định tập relay đến BER PAM, QAM và PSK, kèm các bước kiểm chứng và phân tích kết quả.
-- [Bài tóm tắt IEEE PDF](report/ieee/paper.pdf) và [nguồn IEEEtran](report/ieee/paper.tex). Nguồn tách các mục trong cùng thư mục, đọc bảng ở `report/tables` và hình ở `results/figures`.
+- [Bài tóm tắt IEEE PDF (Tiếng Việt)](report/ieee/paper.pdf) và [nguồn IEEEtran](report/ieee/paper.tex). Nguồn tách các mục trong cùng thư mục, đọc bảng ở `report/tables` và hình ở `results/figures`.
+- [Bài báo IEEE PDF (English)](report/ieee_en/paper.pdf) và [nguồn IEEEtran tiếng Anh](report/ieee_en/paper.tex). Dùng chung hình vector ở `results/figures` và danh mục tài liệu `[1]–[12]` ở `report/references.tex`.
 - Mã MATLAB trong `matlab/`, `run_all.m` và `tests/`. [Slide bảo vệ](report/slides/defense.pdf) và [câu hỏi phản biện](report/defense_notes.md) nằm trong thư mục báo cáo.
 
 Từ `report/` chạy `xelatex main.tex` ba lần để ổn định mục lục và các danh mục. Từ `report/ieee/` chạy `xelatex paper.tex` hai lần. Bản IEEE dùng lớp IEEEtran journal hai cột, A4, 10 pt. Cả hai dùng Times New Roman và Cambria Math cho phần ký hiệu toán.
