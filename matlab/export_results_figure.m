@@ -125,8 +125,20 @@ for i = 1:2
     hold(ax,"on");
     plot(ax,rows.snrDb,rows.berPaper,"--",Color=colors(1,:),LineWidth=1.4,DisplayName="Link-average SER");
     plot(ax,rows.snrDb,rows.berSymbol,"-",Color=colors(2,:),LineWidth=1.4,DisplayName="Symbol-conditioned");
-    errorbar(ax,rows.snrDb,rows.berMc,1.96*rows.berMcSe,"ko", ...
-        LineStyle="none",MarkerSize=4,DisplayName="MC +/- 1.96 SE");
+    % Log axes cannot show zero BER or an interval reaching zero.
+    % Keep measured positive points and leave such intervals in the CSV.
+    observed = rows.berMc > 0;
+    errorWidth = 1.96*rows.berMcSe;
+    showInterval = observed & isfinite(errorWidth) & rows.berMc > errorWidth;
+    if any(showInterval)
+        errorbar(ax,rows.snrDb(showInterval),rows.berMc(showInterval),errorWidth(showInterval),"ko", ...
+            LineStyle="none",MarkerSize=4,DisplayName="MC +/- 1.96 SE");
+    end
+    withoutInterval = observed & ~showInterval;
+    if any(withoutInterval)
+        plot(ax,rows.snrDb(withoutInterval),rows.berMc(withoutInterval),"ko", ...
+            LineStyle="none",MarkerSize=4,DisplayName="MC (interval not shown)");
+    end
     ax.YScale = "log";
     grid(ax,"on");
     box(ax,"on");

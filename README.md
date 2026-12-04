@@ -8,7 +8,7 @@
 - [Bài tóm tắt IEEE PDF](report/ieee/paper.pdf) và [nguồn IEEEtran](report/ieee/paper.tex). Nguồn tách các mục trong cùng thư mục, đọc bảng ở `report/tables` và hình ở `results/figures`.
 - Mã MATLAB trong `matlab/`, `run_all.m` và `tests/`. [Slide bảo vệ](report/slides/defense.pdf) và [câu hỏi phản biện](report/defense_notes.md) nằm trong thư mục báo cáo.
 
-Từ `report/` chạy `xelatex main.tex` hai lần. Từ `report/ieee/` chạy `xelatex paper.tex` hai lần. Bản IEEE dùng lớp IEEEtran journal hai cột, A4. Cả hai cần font Times New Roman.
+Từ `report/` chạy `xelatex main.tex` ba lần để ổn định mục lục và các danh mục. Từ `report/ieee/` chạy `xelatex paper.tex` hai lần. Bản IEEE dùng lớp IEEEtran journal hai cột, A4, 10 pt. Cả hai dùng Times New Roman và Cambria Math cho phần ký hiệu toán.
 
 ## Chạy lại
 
