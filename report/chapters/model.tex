@@ -2,12 +2,12 @@
 Bài báo của Bao và Kong \cite{bao} tính tỷ lệ lỗi bit trung bình (BER) của hệ thống chuyển tiếp giải mã rồi chuyển tiếp (DF) có chọn lọc, với kết hợp chọn nhánh (SC) tại đích. Nhóm tái hiện Figs. 2--7, kiểm tra công thức bằng mô phỏng băng gốc và khảo sát số relay tối ưu, độ dài khung, cùng ảnh hưởng của lấy trung bình xác suất giải mã trước khi lập tập relay. Các đường lý thuyết, điểm mô phỏng và sai khác giữa hai mô hình relay được lưu để có thể chạy lại.
 
 \subsection{Phân tập hợp tác và chuyển tiếp có chọn lọc}
-Khi một liên kết Rayleigh rơi vào fading sâu, đường đi qua relay có thể cung cấp bản sao ít suy hao hơn. Các bản sao đến trong các khe trực giao. Hệ thống đạt phân tập trong không gian nhờ các nút phân tán, với chi phí thêm khe thời gian \cite{laneman}. DF giải điều chế rồi phát lại ký hiệu. Một relay giải mã sai có thể gây truyền lỗi nếu vẫn phát. Mô hình DF chọn lọc chỉ cho relay phát khi cả ký hiệu được xác nhận đúng. Bộ mô phỏng dùng thông tin nhãn gốc để thực hiện phép kiểm tra lý tưởng này.
+Khi một liên kết Rayleigh rơi vào fading sâu, đường đi qua relay có thể cung cấp bản sao ít suy hao hơn. Các bản sao đến trong các khe trực giao. Hệ thống đạt phân tập trong không gian nhờ các nút phân tán, với chi phí thêm khe thời gian \cite{laneman,nosratinia}. DF giải điều chế rồi phát lại ký hiệu. Một relay giải mã sai có thể gây truyền lỗi nếu vẫn phát. Mô hình DF chọn lọc chỉ cho relay phát khi cả ký hiệu được xác nhận đúng. Bộ mô phỏng dùng thông tin nhãn gốc để thực hiện phép kiểm tra lý tưởng này.
 
-SC ưu tiên bản sao có SNR tức thời lớn nhất và giải điều chế bản sao đó. MRC bù pha và kết hợp tuyến tính tất cả bản sao hợp lệ, với trọng số tỉ lệ độ lớn kênh khi phương sai nhiễu bằng nhau. SC cần so sánh chất lượng nhánh. MRC cần cộng tín hiệu đã cân pha. Cả hai vẫn cần CSI thu trong mô hình này. Phạm vi đồ án là BER trên bit nguồn và chưa đưa tổn thất tốc độ do \(N+1\) khe vào hàm mục tiêu.
+SC ưu tiên bản sao có SNR tức thời lớn nhất và giải điều chế bản sao đó \cite{hu}. MRC bù pha và kết hợp tuyến tính tất cả bản sao hợp lệ, với trọng số tỉ lệ độ lớn kênh khi phương sai nhiễu bằng nhau \cite{lee,beaulieu}. SC cần so sánh chất lượng nhánh và giảm độ phức tạp ước lượng so với MRC khi có nhánh SNR thấp \cite{kuhn}. Cả hai vẫn cần CSI thu trong mô hình này. Phạm vi đồ án là BER trên bit nguồn và chưa đưa tổn thất tốc độ do \(N+1\) khe vào hàm mục tiêu.
 
 \subsection{Điều chế, mã Gray và xác suất lỗi}
-Gọi \(X\) là ký hiệu phát, \(M\) là số điểm chòm sao, \(k=\log_2M\), \(b_x\) là nhãn nhị phân của điểm \(x\). Với các điểm đồng xác suất,
+Gọi \(X\) là ký hiệu phát, \(M\) là số điểm chòm sao, \(k=\log_2M\), \(b_x\) là nhãn nhị phân của điểm \(x\) \cite{proakis}. Với các điểm đồng xác suất,
 \begin{align}
  P_s(\gamma)&=\frac{1}{M}\sum_x\sum_{y\ne x}\Prb(\widehat X=y\mid X=x,\gamma),\\
  P_b(\gamma)&=\frac{1}{Mk}\sum_x\sum_y \hd(b_x,b_y)\Prb(\widehat X=y\mid X=x,\gamma).

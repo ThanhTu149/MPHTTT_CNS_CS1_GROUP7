@@ -1,9 +1,11 @@
 \section{GIỚI THIỆU}
-Một liên kết không dây có thể chịu fading sâu ngay cả khi công suất phát danh định không đổi. Các relay phân tán tạo thêm đường đi, giúp đích nhận được nhiều bản sao ít chịu biến thiên đồng thời. Bao và Kong \cite{bao} dẫn xuất BER cho mạng DF chọn lọc với đích dùng SC, rồi so sánh với MRC. Phân tập hợp tác có thể cải thiện xác suất truyền thành công, nhưng thêm relay tiêu tốn tài nguyên thời gian và chia nhỏ công suất phát trong một mô hình giữ ngân sách cố định \cite{laneman}.
+\IEEEPARstart{M}{ột} liên kết không dây đơn lẻ dễ chịu fading sâu ngay cả khi công suất phát danh định không đổi. Các nút chuyển tiếp (relay) phân tán tạo thành mảng ăng-ten ảo, giúp đích nhận được nhiều bản sao suy hao độc lập \cite{laneman,nosratinia}. Trong các giao thức hợp tác, chuyển tiếp giải mã rồi chuyển tiếp có chọn lọc (Selective DF) tránh được khuếch đại nhiễu của AF và khắc phục lan truyền lỗi của DF cố định \cite{laneman}. Ở phía thu, kết hợp tỷ số cực đại (MRC) đạt hiệu năng tối ưu nhưng đòi hỏi ước lượng chính xác biên độ và pha trên toàn bộ nhánh, có thể đưa thêm nhiễu khi các nhánh SNR thấp bị ước lượng kém \cite{kuhn}. Do đó, kết hợp chọn nhánh (SC) là phương án giảm độ phức tạp phần cứng phù hợp mạng cảm biến không dây \cite{bao,hu}.
 
-Bài viết tập trung vào ba câu hỏi. Thứ nhất, những bước từ xác suất giải mã ở relay đến BER tại đích cần được thực hiện thế nào để chạy được ở SNR cao? Thứ hai, các xu hướng của bài báo còn thấy được khi mô phỏng tín hiệu băng gốc với seed và ngưỡng dừng rõ ràng không? Thứ ba, ảnh hưởng của việc nhận cùng ký hiệu tại mọi relay có thể được tách khỏi sai số lấy mẫu như thế nào? Hai mở rộng về ngân sách relay và độ dài khung được giữ để khảo sát các giả thiết của mô hình.
+Các nghiên cứu trước đã dẫn xuất xác suất ngắt và BER cho mạng DF đa relay dùng MRC trên kênh Rayleigh không đồng nhất (i.n.d.) \cite{lee,beaulieu}, cùng xác suất ngắt cho DF dùng SC \cite{hu}. Bao và Kong \cite{bao} mở rộng bằng biểu thức BER dạng đóng cho mạng DF--SC với số relay $N$ bất kỳ và ba họ điều chế $M$-PAM, $M$-QAM, $M$-PSK trên cả kênh i.n.d. và i.i.d., rồi so sánh với MRC \cite{lee}. Tuy nhiên, trong mô hình giữ cố định tổng ngân sách SNR phát trên toàn mạng, tăng số relay đồng thời làm giảm công suất mỗi nút phát, dẫn tới đánh đổi rõ rệt giữa độ lợi phân tập và độ tin cậy chặng nguồn--relay.
 
-Mã MATLAB tổ chức riêng chòm sao, kênh, bộ kết hợp, phép tính lý thuyết và bộ chạy thí nghiệm. Dữ liệu từng điểm được lưu để so sánh đường cong, số lỗi thực tế và sai lệch giữa hai cách lập tập relay. Các số đo trong bài dùng BER trung bình trên bit nguồn. Chỉ tiêu này đánh giá xác suất sai của thông tin đã gửi và chưa quy đổi sang thông lượng theo số khe.
+Bài viết tập trung vào ba câu hỏi kỹ thuật. Thứ nhất, các bước từ xác suất giải mã ở relay đến BER tại đích cần được triển khai số học như thế nào để tránh triệt tiêu dấu phẩy động ở vùng SNR cao? Thứ hai, các xu hướng trong Figs.~2--7 của \cite{bao} có được xác nhận khi mô phỏng băng gốc đầy đủ bằng MATLAB R2026b với seed và tiêu chí dừng tường minh hay không, và cần hiệu chỉnh những sai khác ký hiệu nào từ bản in gốc? Thứ ba, sai khác giữa giả thiết lấy trung bình SER trước khi lập tập relay với mô hình phát cùng một ký hiệu $X$ tới mọi relay có thể tách khỏi sai số lấy mẫu Monte Carlo bằng cách nào?
+
+Mã MATLAB tổ chức theo từng mô-đun độc lập cho chòm sao, kênh, bộ kết hợp, giải tích và kịch bản thí nghiệm. Dữ liệu từng điểm được lưu kèm số lỗi thực tế và sai số chuẩn để bảo đảm tính tái lập hoàn toàn. Toàn bộ bài viết đánh giá BER trung bình trên mỗi bit nguồn và chưa quy đổi sang thông lượng hiệu dụng theo số khe TDMA.
 
 \section{MÔ HÌNH MẠNG VÀ CHUẨN HÓA}
 \subsection{Kênh truyền và thời gian}
@@ -53,4 +55,25 @@ Gọi \(L_x(y)=\hd(b_x,b_y)\) là số bit sai khi gửi \(x\) và quyết đị
  B(x,\gamma)=\frac{1}{k}\sum_y L_x(y)\Prb(\widehat X=y\mid x,\gamma).
  \label{p:hamm}
 \end{equation}
-Các ký hiệu đồng xác suất. Thiết kế relay dùng SER vì một bit sai cũng làm ký hiệu giải mã khác gốc. Đích dùng \eqref{p:hamm}. Gray giảm mất mát cho các chuyển dịch tới điểm kề \cite{cho}. Công thức Hamming giữ cả các sự kiện chuyển nhiều miền và không giả định mỗi ký hiệu lỗi chỉ có một bit sai.
+Các ký hiệu đồng xác suất. Thiết kế relay dùng SER vì một bit sai cũng làm ký hiệu giải mã khác gốc \cite{proakis}. Đích dùng \eqref{p:hamm}. Gray giảm mất mát cho các chuyển dịch tới điểm kề \cite{cho}. Công thức Hamming giữ cả các sự kiện chuyển nhiều miền và không giả định mỗi ký hiệu lỗi chỉ có một bit sai. Bảng~\ref{p:notation} tổng hợp các ký hiệu chính dùng xuyên suốt bài viết.
+
+\begin{table}[!t]
+\caption{TỔNG HỢP CÁC KÝ HIỆU CHÍNH}
+\label{p:notation}
+\centering
+\begin{tabular}{ll}
+\toprule
+Ký hiệu & Ý nghĩa \\
+\midrule
+$N,\; C,\; D_C$ & Số relay, tập giải mã đúng, $D_C=\{0\}\cup C$ \\
+$\lambda_0,\;\lambda_{1i},\;\lambda_{2i}$ & Độ lợi công suất trung bình $S\to D$, $S\to R_i$, $R_i\to D$ \\
+$\rho_{\mathrm{DT}},\;\rho$ & Tổng SNR phát trên bit và phần chia $\rho_{\mathrm{DT}}/(N+1)$ \\
+$\gamma,\;\mu$ & SNR tức thời trên bit ($\rho g$) và trung bình ($\rho\lambda$) \\
+$M,\;k,\;N_0$ & Bậc điều chế, $k=\log_2 M$, mật độ nhiễu $1/(k\rho)$ \\
+$S_i,\;S_i(x)$ & SER trung bình và SER có điều kiện chặng $S\to R_i$ \\
+$\gamma_{\mathrm{SC}},\;\gamma_{\mathrm{MRC}}$ & SNR đầu ra bộ kết hợp SC và MRC tại đích \\
+$\Lap(s),\;F_{\mathrm{SC}}(z)$ & Biến đổi Laplace và hàm phân bố tích lũy SNR \\
+$L,\;\widehat{\mathrm{SE}}$ & Độ dài khung truyền và sai số chuẩn theo khung \\
+\bottomrule
+\end{tabular}
+\end{table}

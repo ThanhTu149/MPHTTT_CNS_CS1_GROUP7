@@ -5,18 +5,23 @@
 \DeclareFontShape{TU}{ptm}{bx}{n}{<->ssub * lmr/bx/n}{}
 \DeclareFontShape{TU}{ptm}{m}{it}{<->ssub * lmr/m/it}{}
 \DeclareFontShape{TU}{ptm}{bx}{it}{<->ssub * lmr/bx/it}{}
-\documentclass[journal,a4paper,11pt]{IEEEtran}
-\usepackage{fontspec}
+\documentclass[journal,a4paper,10pt]{IEEEtran}
+\usepackage{amsmath}
+\usepackage{unicode-math}
 \setmainfont{Times New Roman}
-\usepackage{amsmath,amssymb,graphicx,booktabs}
+\setmathfont{Cambria Math}[Scale=MatchLowercase]
+\setmathfont{Times New Roman}[range=up/{num,latin,Latin}]
+\setmathfont{Times New Roman Italic}[range=it/{latin,Latin}]
+\setmathfont{Times New Roman Bold}[range=bfup/{num,latin,Latin}]
+\usepackage{graphicx,booktabs}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
 \usepackage[unicode,hidelinks]{hyperref}
 \graphicspath{{../../results/figures/}}
-\newcommand{\E}{\mathbb E}
+\newcommand{\E}{\mathbb{E}}
 \newcommand{\Prb}{\operatorname{Pr}}
-\newcommand{\hd}{d_{\rm H}}
-\newcommand{\Lap}{\mathcal L}
+\newcommand{\hd}{d_{\mathrm{H}}}
+\newcommand{\Lap}{\mathcal{L}}
 \newcommand{\pairplots}[5]{%
 \begin{figure*}[!t]\centering
 \includegraphics[width=.49\textwidth]{#1.pdf}\hfill
@@ -34,7 +39,14 @@
 \renewcommand{\tablename}{BẢNG}
 \renewcommand{\appendixname}{PHỤ LỤC}
 \renewcommand{\refname}{TÀI LIỆU THAM KHẢO}
-% Replace IEEEtran \scshape in headings and table captions to avoid broken Vietnamese small caps in Times New Roman.
+% Replace IEEEtran \scshape in headings/table captions and provide a XeLaTeX-safe drop-cap for Times New Roman.
+\newlength{\ieeeDropWd}
+\renewcommand{\IEEEPARstart}[2]{%
+  \settowidth{\ieeeDropWd}{\normalfont\fontsize{25pt}{25pt}\selectfont #1\hspace{0.18em}}%
+  \noindent\hangindent=\ieeeDropWd\hangafter=-2%
+  \smash{\llap{\raisebox{-1.08\baselineskip}[0pt][0pt]{\normalfont\fontsize{25pt}{25pt}\selectfont #1}\hspace{0.18em}}}%
+  \MakeUppercase{#2}%
+}
 \makeatletter
 \def\section{\@startsection{section}{1}{\z@}{1.5ex plus 1.5ex minus 0.5ex}%
   {0.7ex plus 1ex minus 0ex}{\normalfont\normalsize\centering}}%
@@ -54,23 +66,26 @@
     \fi%
   \fi}
 \makeatother
+\markboth{MÔ PHỎNG HỆ THỐNG TRUYỀN THÔNG — ĐỒ ÁN CUỐI KỲ NHÓM 7 (UTH), 2026}%
+{LÊ THANH TÚ \textit{et al.}: TỶ LỆ LỖI BIT CỦA HỆ THỐNG CHUYỂN TIẾP DF TRÊN KÊNH RAYLEIGH}
 \begin{document}
 \title{Tỷ lệ lỗi bit của hệ thống chuyển tiếp\\ Decode-and-Forward trên kênh Rayleigh}
-\author{Nhóm~7%
-\thanks{Học phần Mô phỏng hệ thống truyền thông, Trường Đại học Giao thông vận tải TP. Hồ Chí Minh.}}
+\author{Lê~Thanh~Tú,~Thành~viên~2,~Thành~viên~3,~Thành~viên~4,~và~Thành~viên~5%
+\thanks{Lê Thanh Tú (MSSV: 049206004778, Nhóm trưởng) và các thành viên Nhóm~7, Học phần Mô phỏng hệ thống truyền thông, Trường Đại học Giao thông vận tải TP. Hồ Chí Minh (UTH). Giảng viên hướng dẫn: Võ Tấn Sang. Mã nguồn tái lập: \url{https://github.com/ThanhTu149/MPHTTT_CNS_CS1_GROUP7}.}}
 \maketitle
 
 \begin{abstract}
-Bài viết tái hiện kết quả BER của mạng chuyển tiếp giải mã rồi chuyển tiếp có chọn lọc theo Bao và Kong. Mỗi nút danh định phát cùng một phần ngân sách SNR. Đích dùng kết hợp chọn nhánh hoặc kết hợp tỷ số cực đại. Phân bố SNR đầu ra được suy ra từ tập giải mã của relay và kết hợp với trọng số Hamming cho PAM, QAM vuông và PSK mã Gray. Nhóm đối chiếu cách tính đóng với tích phân ổn định theo hàm phân bố và với mô phỏng Monte Carlo băng gốc trên MATLAB R2026b. Sáu kịch bản của bài báo được chạy lại. Các phép thử bổ sung khảo sát số relay tối ưu theo BER, chuyển tiếp theo khung và ảnh hưởng của việc lấy trung bình SER trước khi hình thành tập relay. Phép đo cỡ mẫu cố định dùng sai số chuẩn theo ký hiệu, qua đó kiểm tra trực tiếp mô hình điều kiện theo ký hiệu phát chung.
+Bài viết tái hiện và kiểm chứng kết quả tỷ lệ lỗi bit (BER) của mạng chuyển tiếp giải mã rồi chuyển tiếp có chọn lọc (Selective DF) dùng kết hợp chọn nhánh (SC) trên kênh fading Rayleigh theo Bao và Kong. Trong mô hình ngân sách SNR phát tổng cố định chia đều cho $N+1$ nút, đích sử dụng SC hoặc kết hợp tỷ số cực đại (MRC). Phân bố SNR đầu ra được dẫn từ tập giải mã của relay kết hợp trọng số Hamming cho $M$-PAM, $M$-QAM vuông và $M$-PSK mã Gray. Nhóm đối chiếu biểu thức dạng đóng với tích phân ổn định theo hàm phân bố (CDF) và mô phỏng Monte Carlo băng gốc trên MATLAB R2026b, đồng thời hiệu chỉnh hai lỗi ký hiệu trong bản in gốc và một lỗi chú thích HTML. Toàn bộ sáu kịch bản Figs.~2--7 được tái hiện, kèm ba khảo sát mở rộng về số relay tối ưu theo BER, chuyển tiếp theo khung và phép đối chứng cỡ mẫu cố định lượng hóa sai khác giữa giả thiết SER trung bình với mô hình điều kiện theo ký hiệu phát chung.
 \end{abstract}
 
 \begin{IEEEkeywords}
-BER, Decode-and-Forward, kênh Rayleigh, Monte Carlo, kết hợp chọn nhánh, điều chế Gray.
+BER, Decode-and-Forward, kênh Rayleigh, kết hợp chọn nhánh, kết hợp tỷ số cực đại, Monte Carlo, điều chế Gray.
 \end{IEEEkeywords}
 
 \input{system}
 \input{analysis}
 \input{evaluation}
 \input{discussion}
+\IEEEtriggeratref{4}
 \input{../references}
 \end{document}

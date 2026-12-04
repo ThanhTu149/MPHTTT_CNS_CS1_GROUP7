@@ -1,10 +1,15 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage{fontspec}
+\usepackage{amsmath}
+\usepackage{unicode-math}
 \setmainfont{Times New Roman}
-\usepackage[a4paper,margin=24mm]{geometry}
-\usepackage{amsmath,amssymb,graphicx,booktabs}
+\setmathfont{Cambria Math}[Scale=MatchLowercase]
+\setmathfont{Times New Roman}[range=up/{num,latin,Latin}]
+\setmathfont{Times New Roman Italic}[range=it/{latin,Latin}]
+\setmathfont{Times New Roman Bold}[range=bfup/{num,latin,Latin}]
+\usepackage[a4paper,top=24mm,bottom=24mm,left=24mm,right=22mm,headheight=14pt,headsep=8pt]{geometry}
+\usepackage{graphicx,booktabs}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
+\usetikzlibrary{arrows.meta,positioning,calc}
 \usepackage[unicode,hidelinks]{hyperref}
 \graphicspath{{../results/figures/}}
 \setlength{\parindent}{0pt}
@@ -16,10 +21,10 @@
 \renewcommand{\listfigurename}{Danh mục hình}
 \renewcommand{\listtablename}{Danh mục bảng}
 \renewcommand{\refname}{Tài liệu tham khảo}
-\newcommand{\E}{\mathbb E}
+\newcommand{\E}{\mathbb{E}}
 \newcommand{\Prb}{\operatorname{Pr}}
-\newcommand{\hd}{d_{\mathrm H}}
-\newcommand{\Lap}{\mathcal L}
+\newcommand{\hd}{d_{\mathrm{H}}}
+\newcommand{\Lap}{\mathcal{L}}
 \newcommand{\figresult}[3]{\begin{figure}[!htbp]\centering
 \includegraphics[width=.9\linewidth,height=.295\textheight,keepaspectratio]{#1.pdf}
 \caption{#2}\label{#3}\end{figure}}
@@ -32,23 +37,75 @@
 \includegraphics[width=\linewidth]{#4.pdf}\caption{#5}\label{#6}
 \end{minipage}
 \end{figure}}
+% Native running header & footer for content pages (no fancyhdr needed)
+\makeatletter
+\def\ps@reportstyle{%
+  \def\@oddhead{%
+    \vbox{%
+      \hbox to \textwidth{\footnotesize\itshape Báo cáo Đồ án cuối kỳ --- Mô phỏng Hệ thống Truyền thông\hfill Nhóm 7 --- UTH}%
+      \vspace{2pt}%
+      \hbox to \textwidth{\leaders\hrule height 0.4pt\hfill}%
+    }%
+  }%
+  \def\@evenhead{\@oddhead}%
+  \def\@oddfoot{%
+    \vbox{%
+      \hbox to \textwidth{\leaders\hrule height 0.4pt\hfill}%
+      \vspace{3pt}%
+      \hbox to \textwidth{\footnotesize Tái hiện IEEE 6388392 (Bao \& Kong, 2009) bằng MATLAB R2026b\hfill Trang \thepage}%
+    }%
+  }%
+  \def\@evenfoot{\@oddfoot}%
+}
+\makeatother
+\pagestyle{reportstyle}
 \begin{document}
 \begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[line width=1.6pt]
+    ($(current page.north west)+(16mm,-16mm)$) rectangle
+    ($(current page.south east)+(-16mm,16mm)$);
+  \draw[line width=0.5pt]
+    ($(current page.north west)+(18.5mm,-18.5mm)$) rectangle
+    ($(current page.south east)+(-18.5mm,18.5mm)$);
+\end{tikzpicture}
 \centering
-{\large TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI TP. HỒ CHÍ MINH\par}
-\vspace{7mm}
-{\large HỌC PHẦN MÔ PHỎNG HỆ THỐNG TRUYỀN THÔNG\par}
-\vspace{28mm}
-{\large\bfseries BÁO CÁO ĐỒ ÁN CUỐI KỲ\par}
-\vspace{9mm}
-{\LARGE\bfseries Phân tích và mô phỏng tỷ lệ lỗi bit của hệ thống\\
-Decode-and-Forward trên kênh Rayleigh\par}
+\vspace*{8mm}
+{\large\bfseries TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI TP. HỒ CHÍ MINH\par}
+\vspace{3mm}
+\rule{0.42\textwidth}{0.6pt}\par
+\vspace{12mm}
+{\large HỌC PHẦN: MÔ PHỎNG HỆ THỐNG TRUYỀN THÔNG\par}
+\vspace{14mm}
+{\Large\bfseries BÁO CÁO ĐỒ ÁN CUỐI KỲ\par}
+\vspace{8mm}
+{\LARGE\bfseries\linespread{1.2}\selectfont Phân tích và mô phỏng tỷ lệ lỗi bit\\
+của hệ thống Decode-and-Forward\\
+trên kênh Rayleigh\par}
+\vspace{6mm}
+{\normalsize\itshape Tái hiện và kiểm chứng bài báo của Bao và Kong (JCN 2009)\\
+DOI: 10.1109/JCN.2009.6388392 — bằng MATLAB R2026b\par}
+\vspace{14mm}
+{\large\bfseries Giảng viên hướng dẫn: Võ Tấn Sang\par}
 \vspace{10mm}
-{\large Nhóm 7\par}
+{\large\bfseries Thực hiện: Nhóm 7\par}
 \vspace{4mm}
-{\large Tái hiện bài báo của Bao và Kong bằng MATLAB R2026b\par}
+\begin{tabular}{clll}
+\toprule
+STT & Họ và tên thành viên & MSSV & Vai trò \\
+\midrule
+1 & \textbf{Lê Thanh Tú} & \textbf{049206004778} & Nhóm trưởng \\
+2 & Thành viên 2 & \textit{(Đang cập nhật)} & Thành viên \\
+3 & Thành viên 3 & \textit{(Đang cập nhật)} & Thành viên \\
+4 & Thành viên 4 & \textit{(Đang cập nhật)} & Thành viên \\
+5 & Thành viên 5 & \textit{(Đang cập nhật)} & Thành viên \\
+\bottomrule
+\end{tabular}
 \vfill
+{\normalsize Mã nguồn: \url{https://github.com/ThanhTu149/MPHTTT_CNS_CS1_GROUP7}\par}
+\vspace{3mm}
 {\large TP. Hồ Chí Minh, tháng 12 năm 2026\par}
+\vspace*{4mm}
 \end{titlepage}
 \tableofcontents
 \listoffigures
